@@ -61,9 +61,14 @@ const retryAfterOf = (response, now = Date.now()) => {
 const errorOf = (z, response) => {
   const body = bodyOf(response);
   const code = typeof body.code === 'string' ? body.code : `HTTP_${response.status}`;
-  const message = Array.isArray(body.message)
+  const base = Array.isArray(body.message)
     ? body.message.join('; ')
     : body.message || `The Nubbo API answered ${response.status}`;
+  const upgradeUrl = typeof body.details?.upgradeUrl === 'string' ? body.details.upgradeUrl : '';
+  const message =
+    upgradeUrl && !base.includes(upgradeUrl)
+      ? `${base}. Upgrade or manage the plan in Nubbo: ${upgradeUrl}`
+      : base;
   const requestId = body.requestId || response.getHeader('x-request-id');
   const text = requestId ? `${message} (${code}, request ${requestId})` : `${message} (${code})`;
   if (response.status === 401) return new z.errors.ExpiredAuthError(text);
