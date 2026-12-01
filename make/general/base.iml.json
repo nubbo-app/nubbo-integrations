@@ -14,7 +14,7 @@
 				"message": "[401] {{body.code}}: {{body.message}}"
 			},
 			"403": {
-				"type": "{{if(contains(split('ACCOUNT_SUSPENDED,WORKSPACE_SUSPENDED,WORKSPACE_READ_ONLY,API_PLAN_REQUIRED,API_KEY_MCP_ONLY,API_KEY_READ_ONLY,API_KEY_WHOLE_SPACE_REQUIRED', ','), body.code), 'InvalidConfigurationError', 'DataError')}}",
+				"type": "{{if(contains(split('ACCOUNT_SUSPENDED,WORKSPACE_SUSPENDED,WORKSPACE_READ_ONLY,WORKSPACE_DRAFT_INACTIVE,WORKSPACE_DISSOLVING,API_PLAN_REQUIRED,API_KEY_MCP_ONLY,API_KEY_READ_ONLY,API_KEY_WHOLE_SPACE_REQUIRED', ','), body.code), 'InvalidConfigurationError', 'DataError')}}",
 				"message": "[403] {{body.code}}: {{body.message}}"
 			},
 			"404": {
