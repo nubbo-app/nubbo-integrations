@@ -68,7 +68,7 @@ The app needs a Make account for Nubbo (info@nubbo.app) with access to Custom ap
 6. Deploy: `node scripts/deploy.mjs`. It creates the components that are missing, updates the rest and writes the pairing of each new component into `origins[0].idMapping`; commit that change so later deploys update the same components. It needs Node 20 or later and no packages. It never publishes the app.
 7. Later changes: edit the files, then run the script again. `--only module:<id>` (also `rpc:<id>` and `connection:<id>`, repeatable) deploys one component.
 
-The app in `makecomapp.json` is `nubbo-fepsab` on `eu1.make.com`, already paired. The **Make Apps Editor** extension for VS Code (`Integromat.apps-sdk`) reads the same `makecomapp.json` and token file.
+The app in `makecomapp.json` is `nubbo` on `eu1.make.com`, already paired. The **Make Apps Editor** extension for VS Code (`Integromat.apps-sdk`) reads the same `makecomapp.json` and token file.
 
 ## Test
 
