@@ -9,7 +9,7 @@ Official integrations built on the public Nubbo API (`/v1`). The reference is `h
 | Folder | Integration | Published as |
 | --- | --- | --- |
 | `zapier/` | Zapier integration «Nubbo» (Zapier Platform CLI) | Zapier app `nubbo-zapier` |
-| `make/` | Make custom app «Nubbo» (Make Apps Editor local format) | Make app `nubbo-fepsab` |
+| `make/` | Make custom app «Nubbo» (Make Apps Editor local format) | Make app `nubbo` |
 
 Each integration is its own package with its own lockfile; there is no root package. The n8n nodes live in their own repository, https://github.com/nubbo-app/n8n-nodes-nubbo (n8n verifies one package per repository).
 
