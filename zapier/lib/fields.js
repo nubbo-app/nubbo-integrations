@@ -95,7 +95,7 @@ const duplicateGuardField = {
   key: 'duplicateGuard',
   label: 'Duplicate Guard',
   helpText:
-    'Optional. Map a value that is unique to each run, such as the ID of the trigger item. If Zapier repeats this step for the same run within 24 hours, Nubbo returns what it created the first time instead of creating it again. Leave empty to create every time.',
+    'Optional. Unique ID per Zap run (e.g. trigger item ID) so retries within 24 hours reuse the first result. Leave empty to always create.',
 };
 
 module.exports = {

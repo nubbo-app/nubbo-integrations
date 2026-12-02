@@ -20,7 +20,8 @@ const findFile = {
       {
         key: 'fileId',
         label: 'File ID',
-        helpText: 'Finds this exact file or folder; the other fields are ignored.',
+        helpText:
+          'Finds this exact file or folder; the other fields are ignored. Fill in File ID, Name or Bucket.',
       },
       { key: 'q', label: 'Name', helpText: 'Words of the name; each word matches a part of it.' },
       bucketField(false, 'Search one bucket only.'),
@@ -53,6 +54,9 @@ const findFile = {
     ],
     perform: async (z, bundle) => {
       const { fileId, q, bucketId, prefix, kind, extension } = bundle.inputData;
+      if (!fileId && !q && !bucketId) {
+        throw new z.errors.Error('Fill in File ID, Name or Bucket to search.', 'InvalidData', 400);
+      }
       let files;
       if (fileId) {
         const file = await nubboRequest(z, bundle, {
