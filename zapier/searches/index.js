@@ -13,7 +13,8 @@ const findFile = {
   noun: 'File',
   display: {
     label: 'Find File or Folder',
-    description: 'Finds a file or folder by its ID, or by words of its name and other filters.',
+    description:
+      'Finds a file or folder by its ID, or by words of its name and other filters. Needs a File ID, a Name or a Bucket.',
   },
   operation: {
     inputFields: [
@@ -53,6 +54,13 @@ const findFile = {
     ],
     perform: async (z, bundle) => {
       const { fileId, q, bucketId, prefix, kind, extension } = bundle.inputData;
+      if (!fileId && !String(q ?? '').trim() && !bucketId) {
+        throw new z.errors.Error(
+          'Fill in File ID, Name or Bucket to search.',
+          'ZAPIER_SEARCH_FILTER_REQUIRED',
+          400,
+        );
+      }
       let files;
       if (fileId) {
         const file = await nubboRequest(z, bundle, {

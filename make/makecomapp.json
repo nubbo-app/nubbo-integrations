@@ -1119,14 +1119,14 @@
 		{
 			"label": "Nubbo",
 			"baseUrl": "https://eu1.make.com/api",
-			"appId": "nubbo-fepsab",
+			"appId": "nubbo",
 			"appVersion": 1,
 			"apikeyFile": ".secrets/apikey",
 			"idMapping": {
 				"connection": [
 					{
 						"local": "nubbo",
-						"remote": "nubbo-fepsab"
+						"remote": "nubbo"
 					}
 				],
 				"webhook": [],

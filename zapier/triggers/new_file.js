@@ -23,7 +23,7 @@ module.exports = {
   display: {
     label: 'New File',
     description:
-      'Triggers when a file is uploaded to Nubbo, through a file request or through an embed.',
+      'Triggers when a new file is uploaded to a bucket: from Nubbo or the API, through a file request or through an embed.',
   },
   operation: {
     type: 'polling',
