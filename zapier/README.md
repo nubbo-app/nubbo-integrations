@@ -20,7 +20,7 @@ New File and New Activity Event skip, by default, what the same API key did («I
 
 **Actions**: Upload File, Create Folder, Rename File or Folder, Move Files or Folders, Move Files to Trash, Restore Files From Trash, Add Label to File, Remove Label From File, Download File, Create Share Link, Update Share Link, Create File Request, Update File Request, Create Gallery, Update Gallery, Create Label, Create Embed, Create Automation Rule, Pause or Resume Automation Rule, Add Folder to Project.
 
-**Searches**: Find File or Folder, Find Share Link, Find Label (with Find or Create Label), Find File Request, Find Gallery, Find Project.
+**Searches**: Find File or Folder (needs a File ID, Name or Bucket), Find Share Link, Find Label (with Find or Create Label), Find File Request, Find Gallery, Find Project.
 
 Hidden triggers feed the dropdowns (buckets, file requests, labels, projects, share links, galleries, automation rules).
 

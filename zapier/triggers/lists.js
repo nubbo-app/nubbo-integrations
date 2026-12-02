@@ -2,12 +2,12 @@
 
 const { listPage } = require('../lib/client');
 
-const listTrigger = (key, noun, path, nameOf, sample) => ({
+const listTrigger = (key, noun, path, nameOf, sample, plural = `${noun}s`) => ({
   key,
   noun,
   display: {
-    label: `List ${noun}s`,
-    description: `Lists the ${noun.toLowerCase()}s the API key reaches, for dropdowns.`,
+    label: `List ${plural}`,
+    description: `Lists the ${plural.toLowerCase()} the API key reaches, for dropdowns.`,
     hidden: true,
   },
   operation: {
@@ -42,10 +42,14 @@ module.exports = [
     id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a80',
     name: 'invoice-0042.pdf',
   }),
-  listTrigger('gallery_list', 'Gallery', '/v1/galleries', (gallery) => gallery.title, {
-    id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4aa0',
-    name: 'Summer shoot',
-  }),
+  listTrigger(
+    'gallery_list',
+    'Gallery',
+    '/v1/galleries',
+    (gallery) => gallery.title,
+    { id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4aa0', name: 'Summer shoot' },
+    'Galleries',
+  ),
   listTrigger('automation_list', 'Automation Rule', '/v1/automations', (rule) => rule.name, {
     id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ac0',
     name: 'File invoices by month',
