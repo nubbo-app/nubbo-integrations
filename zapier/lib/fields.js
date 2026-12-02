@@ -95,7 +95,7 @@ const duplicateGuardField = {
   key: 'duplicateGuard',
   label: 'Duplicate Guard',
   helpText:
-    'Optional. Unique ID per Zap run (e.g. trigger item ID) so retries within 24 hours reuse the first result. Leave empty to always create.',
+    'Optional. A value unique to each Zap run, such as the trigger item ID, so retries within 24 hours reuse the first result. Leave empty to always create.',
 };
 
 module.exports = {
