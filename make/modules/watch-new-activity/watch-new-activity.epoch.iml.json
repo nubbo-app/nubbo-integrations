@@ -3,7 +3,8 @@
 	"method": "GET",
 	"qs": {
 		"types": "{{ifempty(join(ifempty(parameters.types, emptyarray), ','), undefined)}}",
-		"limit": 50
+		"limit": 50,
+		"since": "{{undefined}}"
 	},
 	"response": {
 		"iterate": "{{body.data}}",

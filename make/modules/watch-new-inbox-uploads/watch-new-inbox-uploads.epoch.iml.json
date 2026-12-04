@@ -3,10 +3,15 @@
 	"method": "GET",
 	"qs": {
 		"types": "FILE_REQUEST_RECEIVED",
-		"limit": 50
+		"limit": 50,
+		"inboxId": "{{undefined}}",
+		"since": "{{undefined}}"
 	},
 	"response": {
-		"iterate": "{{body.data}}",
+		"iterate": {
+			"container": "{{body.data}}",
+			"condition": "{{!parameters.inboxId || item.resource.id == parameters.inboxId}}"
+		},
 		"output": {
 			"date": "{{parseDate(item.occurredAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
 			"label": "{{formatDate(item.occurredAt, 'YYYY-MM-DD HH:mm')}} · {{ifempty(item.file.path, item.type)}}"
