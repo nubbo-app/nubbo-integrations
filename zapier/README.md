@@ -16,7 +16,7 @@ The API, and so this integration, comes with the Pro and Teams plans.
 | New File Request Upload | `GET /v1/triggers/new-inbox-uploads` (file request filter) |
 | New Activity Event | `GET /v1/triggers/new-activity` (event types filter) |
 
-New File and New Activity Event skip, by default, what the same API key did («Ignore Changes Made With This Key»), so a Zap that writes to Nubbo does not trigger itself. File triggers carry a `downloadFile` field: the file, fetched from the storage provider through a fresh presigned link when a later step uses it.
+New File and New Activity Event skip, by default, what the same API key did («Ignore Changes Made With This Key»), so a Zap that writes to Nubbo does not trigger itself. The API leaves those events out (`excludeOwnKey=true`) before counting, so they use no trigger events. File triggers carry a `downloadFile` field: the file, fetched from the storage provider through a fresh presigned link when a later step uses it.
 
 **Actions**: Upload File, Create Folder, Rename File or Folder, Move Files or Folders, Move Files to Trash, Restore Files From Trash, Add Label to File, Remove Label From File, Download File, Create Share Link, Update Share Link, Create File Request, Update File Request, Create Gallery, Update Gallery, Create Label, Create Embed, Create Automation Rule, Pause or Resume Automation Rule, Add Folder to Project.
 
@@ -29,7 +29,7 @@ Hidden triggers feed the dropdowns (buckets, file requests, labels, projects, sh
 - **Authentication**: one field, the API key, sent as `Authorization: Bearer nbk_…` only to the Nubbo API, never to storage providers or file URLs. The connection test is `GET /v1/me` (not metered) and the connection label is `<space> (<key name>)`.
 - **Base URL**: `https://api.nubbo.app`. The `NUBBO_BASE_URL` environment variable overrides it for the live tests below; the published version never sets it.
 - **Files**: uploads start with `POST /v1/buckets/{bucketId}/uploads`, send the bytes straight to the presigned URL and finish with `POST /v1/uploads/{uploadId}/complete`. Downloads sign a link with `POST /v1/files/{fileId}/download-link` and fetch it from the provider. File content never passes through Nubbo. Uploads are buffered in memory, so Upload File takes files up to 100 MB and stops with `ZAPIER_FILE_TOO_LARGE` above it, before downloading when the source announces its size.
-- **Triggers**: Zapier polls without `since` and gets the latest 50 items, newest first, then keeps only the ids it has not seen. Each poll sends `X-Nubbo-Flow: zapier:<zap id>` (`zapier:<zap id>:sample` when the editor loads samples), so Zaps sharing a key keep apart. When Zapier does not pass the Zap id, every Zap of the key shares the flow `zapier`. The API accepts up to 20 combinations of flow and filter per key and trigger polled in the last 24 hours (a flow not polled for 30 days starts again as new), and each Zap uses two (live and sample), so one key serves about 10 Zaps per trigger at a time; use another key beyond that.
+- **Triggers**: Zapier keeps no cursor between polls, so live polls send `resume=true` without `since`: the API continues after the last item it delivered to the Zap's flow, oldest first, up to 100 a poll, and a burst larger than that arrives over the next polls instead of being cut to the latest 50. Items count as delivered once the API answers, so a poll whose answer never reaches Zapier is not repeated. The app returns each page newest first and Zapier keeps only the ids it has not seen. Sample loads, the poll that fills Zapier's deduplication list when a Zap is turned on, and polls without a Zap id (every Zap of the key would share one position) send no `resume` and get the latest 50 items. Each poll sends `X-Nubbo-Flow: zapier:<zap id>` (`zapier:<zap id>:sample` when the editor loads samples), so Zaps sharing a key keep apart. When Zapier does not pass the Zap id, every Zap of the key shares the flow `zapier`. The API accepts up to 20 combinations of flow and filter per key and trigger polled in the last 24 hours (a flow not polled for 30 days starts again as new), and each Zap uses two (live and sample), so one key serves about 10 Zaps per trigger at a time; use another key beyond that.
 - **Idempotency**: Zapier gives an action no run id that stays the same across retries of one step, and the input values alone cannot tell a retry from a new run with the same input, so keys are never derived from the input. The actions where a duplicate would hurt (Upload File, Create Share Link, Create File Request, Create Gallery, Create Embed, Create Automation Rule) have an optional **Duplicate Guard** field: map a value unique to each run, usually the ID of the trigger item, and the step sends `Idempotency-Key: zapier-<sha256 of the Zap id, the action and that value>` (Upload File uses one key for the upload start and another per upload for its completion). A retry of that run within 24 hours replays the first answer; another run, with another value, creates again. Left empty, no key is sent and every run creates. Create Folder (it skips a folder that exists by default), Create Label (a taken name is refused) and the actions that change state (rename, move, trash, restore, labels, updates, pause and resume) send no key, so they always run.
 - **Limits**: `API_RATE_LIMITED` and `API_TRIGGER_TOO_FREQUENT` throw Zapier's `ThrottledError` with the `Retry-After` delay (the API sends whole seconds; an HTTP date is also understood, then `X-RateLimit-Reset`, then 60 seconds), so Zapier retries later. `API_QUOTA_EXCEEDED` and `API_KEY_FAILURES` are plain errors (the quota only resets with the period). A 401 asks to reconnect the account.
 - **Errors** show the API message, its code and the request id. When the answer carries `details.upgradeUrl` (plan and team refusals) and the message does not name it, the error adds it, so the person knows where to upgrade or pay.
@@ -65,13 +65,13 @@ These steps need the Zapier developer account on info@nubbo.app. Run them from `
    npx zapier-platform login
    ```
 
-2. Check the remote state: `npx zapier-platform versions` and `npx zapier-platform env:get 1.0.0`.
+2. Check the remote state: `npx zapier-platform versions` and `npx zapier-platform env:get <version>` (the `version` in `package.json`).
 
 3. Push the version. If an older push set `NUBBO_BASE_URL`, remove it so the version uses production:
 
    ```sh
    npx zapier-platform push
-   npx zapier-platform env:unset 1.0.0 NUBBO_BASE_URL
+   npx zapier-platform env:unset <version> NUBBO_BASE_URL
    ```
 
 4. With a production key, build one Zap for each trigger, action and search, turn them on and run each one successfully (checks T001 to T005). Include a Zap where a later step uses the File field of New File or Download File, so the file is fetched from the provider. Check in `npx zapier-platform logs --type=http` that trigger polls carry `X-Nubbo-Flow: zapier:<zap id>`.
@@ -79,7 +79,7 @@ These steps need the Zapier developer account on info@nubbo.app. Run them from `
 5. Invite at least two more users and have them turn on live Zaps: check S001 asks for 3 users with live Zaps, and S002 asks for a live Zap on every trigger, action and search. Run `npx zapier-platform validate` until no publishing task is left.
 
    ```sh
-   npx zapier-platform users:add tester@example.com 1.0.0
+   npx zapier-platform users:add tester@example.com <version>
    npx zapier-platform validate
    ```
 
@@ -94,7 +94,7 @@ These steps need the Zapier developer account on info@nubbo.app. Run them from `
 8. Once those checks pass, and with the owner's consent, promote the version and send the public submission form:
 
    ```sh
-   npx zapier-platform promote 1.0.0
+   npx zapier-platform promote <version>
    ```
 
 ## License
