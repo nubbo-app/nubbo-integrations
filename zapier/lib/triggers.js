@@ -42,24 +42,22 @@ const ACTIVITY_OUTPUT_FIELDS = [
   { key: 'resource__id', label: 'Resource ID' },
 ];
 
-const newestFirst = (items) =>
-  [...items].sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt));
-
 const pollTrigger = async (z, bundle, path, params, { ignoreOwn, download }) => {
-  const resume =
-    Boolean(bundle.meta?.zap?.id) &&
-    !bundle.meta?.isLoadingSample &&
-    !bundle.meta?.isPopulatingDedupe;
+  const zap = Boolean(bundle.meta?.zap?.id);
+  const seed = zap && Boolean(bundle.meta?.isPopulatingDedupe);
+  const resume = zap && !bundle.meta?.isLoadingSample && !seed;
   const page = await nubboRequest(z, bundle, {
     path,
     params: {
       ...params,
+      seed: seed ? 'true' : undefined,
       resume: resume ? 'true' : undefined,
       excludeOwnKey: ignoreOwn ? 'true' : undefined,
     },
     flow: flowOf(bundle),
   });
-  const items = newestFirst(page.data ?? []);
+  const data = page.data ?? [];
+  const items = resume ? [...data].reverse() : data;
   return download ? items.map((item) => withDownload(z, item, item.file?.id)) : items;
 };
 
