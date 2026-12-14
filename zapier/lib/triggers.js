@@ -9,7 +9,7 @@ const IGNORE_OWN_CHANGES_FIELD = {
   type: 'boolean',
   default: 'true',
   helpText:
-    'Skips what this same API key did, so a Zap that writes to Nubbo does not trigger itself.',
+    'Skips what this same API key did, so a Zap that writes to Nubbo does not trigger itself. Skipped events do not count toward the monthly trigger events.',
 };
 
 const ACTIVITY_SAMPLE = {
@@ -43,12 +43,21 @@ const ACTIVITY_OUTPUT_FIELDS = [
 ];
 
 const pollTrigger = async (z, bundle, path, params, { ignoreOwn, download }) => {
-  const page = await nubboRequest(z, bundle, { path, params, flow: flowOf(bundle) });
-  let items = page.data ?? [];
-  if (ignoreOwn && items.some((item) => item.actor?.apiKey)) {
-    const me = await nubboRequest(z, bundle, { path: '/v1/me' });
-    items = items.filter((item) => item.actor?.apiKey?.id !== me.key.id);
-  }
+  const zap = Boolean(bundle.meta?.zap?.id);
+  const seed = zap && Boolean(bundle.meta?.isPopulatingDedupe);
+  const resume = zap && !bundle.meta?.isLoadingSample && !seed;
+  const page = await nubboRequest(z, bundle, {
+    path,
+    params: {
+      ...params,
+      seed: seed ? 'true' : undefined,
+      resume: resume ? 'true' : undefined,
+      excludeOwnKey: ignoreOwn ? 'true' : undefined,
+    },
+    flow: flowOf(bundle),
+  });
+  const data = page.data ?? [];
+  const items = resume ? [...data].reverse() : data;
   return download ? items.map((item) => withDownload(z, item, item.file?.id)) : items;
 };
 

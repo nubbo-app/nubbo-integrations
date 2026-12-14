@@ -10,7 +10,8 @@
 	"qs": {
 		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
 		"prefix": "{{ifempty(parameters.prefix, undefined)}}",
-		"since": "{{temp.since}}"
+		"since": "{{temp.since}}",
+		"excludeOwnKey": "{{if(parameters.excludeOwnKey, 'true', undefined)}}"
 	},
 	"response": {
 		"iterate": "{{body.data}}",

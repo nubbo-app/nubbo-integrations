@@ -6,7 +6,8 @@
 		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
 		"limit": 50,
 		"prefix": "{{undefined}}",
-		"since": "{{undefined}}"
+		"since": "{{undefined}}",
+		"excludeOwnKey": "{{undefined}}"
 	},
 	"response": {
 		"iterate": "{{body.data}}",

@@ -9,7 +9,8 @@
 	},
 	"qs": {
 		"types": "{{ifempty(join(ifempty(parameters.types, emptyarray), ','), undefined)}}",
-		"since": "{{temp.since}}"
+		"since": "{{temp.since}}",
+		"excludeOwnKey": "{{if(parameters.excludeOwnKey, 'true', undefined)}}"
 	},
 	"response": {
 		"iterate": "{{body.data}}",

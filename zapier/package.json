@@ -1,6 +1,6 @@
 {
   "name": "nubbo-zapier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Nubbo is a workspace for all your S3-compatible storage.",
   "private": true,
   "main": "index.js",
