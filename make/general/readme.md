@@ -1,10 +1,10 @@
 One workspace for all your S3 storage. Automate it from Make.
 
-Nubbo works with AWS S3, Cloudflare R2, DigitalOcean Spaces, Wasabi, Backblaze B2 and any S3-compatible endpoint.
+Nubbo works with Amazon S3, Backblaze B2, Cloudflare R2, DigitalOcean Spaces, Wasabi and any S3-compatible endpoint.
 
 With this app your scenarios can:
 
-- react to new files, new file request uploads and any activity in your space;
+- react to files uploaded through Nubbo, new file request uploads and other activity in your files;
 - list, search, upload, download, move, rename, label, trash and restore files and folders;
 - create and manage share links, file requests, galleries, embeds, automation rules, labels and projects.
 
