@@ -4,7 +4,8 @@
 	"qs": {
 		"types": "{{ifempty(join(ifempty(parameters.types, emptyarray), ','), undefined)}}",
 		"limit": 50,
-		"since": "{{undefined}}"
+		"since": "{{undefined}}",
+		"excludeOwnKey": "{{undefined}}"
 	},
 	"response": {
 		"iterate": "{{body.data}}",

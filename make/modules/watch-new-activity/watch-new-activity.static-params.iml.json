@@ -178,18 +178,6 @@
 				"value": "PROJECT_ITEMS_REMOVED"
 			},
 			{
-				"label": "Saved search created",
-				"value": "SAVED_SEARCH_CREATED"
-			},
-			{
-				"label": "Saved search renamed",
-				"value": "SAVED_SEARCH_RENAMED"
-			},
-			{
-				"label": "Saved search deleted",
-				"value": "SAVED_SEARCH_DELETED"
-			},
-			{
 				"label": "Trash sent",
 				"value": "TRASH_SENT"
 			},
@@ -268,6 +256,26 @@
 			{
 				"label": "Invite left",
 				"value": "INVITE_LEFT"
+			},
+			{
+				"label": "Share approval requested",
+				"value": "SHARE_APPROVAL_REQUESTED"
+			},
+			{
+				"label": "Share approval approved",
+				"value": "SHARE_APPROVAL_APPROVED"
+			},
+			{
+				"label": "Share approval rejected",
+				"value": "SHARE_APPROVAL_REJECTED"
+			},
+			{
+				"label": "Share approval expired",
+				"value": "SHARE_APPROVAL_EXPIRED"
+			},
+			{
+				"label": "Share approval canceled",
+				"value": "SHARE_APPROVAL_CANCELLED"
 			},
 			{
 				"label": "File request created",
@@ -394,10 +402,6 @@
 				"value": "RULE_REASSIGNED"
 			},
 			{
-				"label": "Rule paused creator removed",
-				"value": "RULE_PAUSED_CREATOR_REMOVED"
-			},
-			{
 				"label": "Embed created",
 				"value": "EMBED_CREATED"
 			},
@@ -455,6 +459,13 @@
 			}
 		],
 		"help": "Leave it empty to watch every type."
+	},
+	{
+		"name": "excludeOwnKey",
+		"type": "boolean",
+		"label": "Ignore changes made with this key",
+		"default": true,
+		"help": "Skips what the API key of this connection did, so a scenario that writes to Nubbo does not trigger itself. Skipped events do not count toward the monthly trigger events."
 	},
 	{
 		"name": "limit",
