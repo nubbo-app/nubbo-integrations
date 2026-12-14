@@ -13,6 +13,13 @@
 		"help": "Only files under this folder, for example `invoices/`. Leave it empty to watch the whole bucket."
 	},
 	{
+		"name": "excludeOwnKey",
+		"type": "boolean",
+		"label": "Ignore changes made with this key",
+		"default": true,
+		"help": "Skips what the API key of this connection did, so a scenario that writes to Nubbo does not trigger itself. Skipped events do not count toward the monthly trigger events."
+	},
+	{
 		"name": "limit",
 		"type": "uinteger",
 		"label": "Limit",
