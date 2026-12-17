@@ -414,7 +414,7 @@
 				"value": "RULE_REASSIGNED"
 			},
 			{
-				"label": "Rule paused creator removed (deprecated)",
+				"label": "Automation rule paused, creator removed (deprecated)",
 				"value": "RULE_PAUSED_CREATOR_REMOVED"
 			},
 			{
