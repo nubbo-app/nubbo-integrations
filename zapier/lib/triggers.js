@@ -5,7 +5,7 @@ const { withDownload } = require('./files');
 
 const IGNORE_OWN_CHANGES_FIELD = {
   key: 'ignoreOwnChanges',
-  label: 'Ignore Changes Made With This Key',
+  label: "Ignore Changes Made With This Connection's API Key",
   type: 'boolean',
   default: 'true',
   helpText:
