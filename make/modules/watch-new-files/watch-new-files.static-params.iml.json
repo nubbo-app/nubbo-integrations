@@ -15,7 +15,7 @@
 	{
 		"name": "excludeOwnKey",
 		"type": "boolean",
-		"label": "Ignore changes made with this key",
+		"label": "Ignore changes made with this connection's API key",
 		"default": true,
 		"help": "Skips what the API key of this connection did, so a scenario that writes to Nubbo does not trigger itself. Skipped events do not count toward the monthly trigger events."
 	},

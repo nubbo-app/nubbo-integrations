@@ -3,19 +3,25 @@
 	"method": "GET",
 	"qs": {
 		"types": "FILE_REQUEST_RECEIVED",
-		"limit": 50,
+		"limit": 100,
 		"inboxId": "{{undefined}}",
 		"since": "{{undefined}}"
 	},
 	"response": {
 		"iterate": {
 			"container": "{{body.data}}",
-			"condition": "{{!parameters.inboxId || item.resource.id == parameters.inboxId}}"
+			"condition": "{{if(parameters.inboxId, item.resource.id == parameters.inboxId, true)}}"
 		},
 		"output": {
 			"date": "{{parseDate(item.occurredAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
 			"label": "{{formatDate(item.occurredAt, 'YYYY-MM-DD HH:mm')}} · {{ifempty(item.file.path, item.type)}}"
 		},
-		"limit": 50
+		"limit": 300
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor && pagination.page <= 3}}"
 	}
 }
