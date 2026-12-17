@@ -31,6 +31,6 @@
 				"value": "skip"
 			}
 		],
-		"help": "What to do when the folder exists: \"Fail\" stops with an error, \"Rename\" creates \"name (1)\", and \"Skip\" returns the existing folder, even one in the trash."
+		"help": "What to do when the folder exists: \"Fail\" stops with an error; \"Rename\" creates \"name (2)\", or the next free number if that is taken; \"Skip\" returns the existing folder, even one in the trash."
 	}
 ]

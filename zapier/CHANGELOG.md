@@ -1,3 +1,11 @@
+## 1.1.1
+
+Deprecated activity types stay selectable and unpaid teams keep Zaps on
+
+1. Update trigger/new_activity: the saved search events and RULE_PAUSED_CREATOR_REMOVED are back as choices marked (deprecated), so Zaps saved with them stay valid. Nubbo accepts them and they match nothing.
+2. Update trigger/new_file and trigger/new_activity: the toggle is now called Ignore Changes Made With This Connection's API Key.
+3. Update every action: a write refused because the team's subscription is unpaid (WORKSPACE_READ_ONLY) halts the step instead of failing it, so the Zap stays on and the step can be replayed once the team's owner pays.
+
 ## 1.1.0
 
 Triggers catch up on bursts and skip the key's own changes

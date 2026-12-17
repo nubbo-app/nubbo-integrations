@@ -27,6 +27,6 @@
 				"value": "rename"
 			}
 		],
-		"help": "What to do when the name is taken: \"Fail\" stops with an error, and \"Rename\" uses \"name (1)\"."
+		"help": "What to do when the name is taken: \"Fail\" stops with an error; \"Rename\" uses \"name (2)\", or the next free number if that is taken."
 	}
 ]

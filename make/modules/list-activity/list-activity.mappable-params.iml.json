@@ -178,6 +178,18 @@
 				"value": "PROJECT_ITEMS_REMOVED"
 			},
 			{
+				"label": "Saved search created (deprecated)",
+				"value": "SAVED_SEARCH_CREATED"
+			},
+			{
+				"label": "Saved search renamed (deprecated)",
+				"value": "SAVED_SEARCH_RENAMED"
+			},
+			{
+				"label": "Saved search deleted (deprecated)",
+				"value": "SAVED_SEARCH_DELETED"
+			},
+			{
 				"label": "Trash sent",
 				"value": "TRASH_SENT"
 			},
@@ -402,6 +414,10 @@
 				"value": "RULE_REASSIGNED"
 			},
 			{
+				"label": "Automation rule paused, creator removed (deprecated)",
+				"value": "RULE_PAUSED_CREATOR_REMOVED"
+			},
+			{
 				"label": "Embed created",
 				"value": "EMBED_CREATED"
 			},
@@ -458,7 +474,7 @@
 				"value": "EMBEDS_PLAN_RESUMED"
 			}
 		],
-		"help": "Leave it empty to list every type."
+		"help": "Leave it empty to list every type. Deprecated types never match and stay only so saved scenarios keep working."
 	},
 	{
 		"name": "bucketId",
