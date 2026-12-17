@@ -72,7 +72,8 @@ const errorOf = (z, response) => {
   const requestId = body.requestId || response.getHeader('x-request-id');
   const text = requestId ? `${message} (${code}, request ${requestId})` : `${message} (${code})`;
   if (response.status === 401) return new z.errors.ExpiredAuthError(text);
-  if (response.status === 403 && code === 'WORKSPACE_READ_ONLY') return new z.errors.HaltedError(text);
+  if (response.status === 403 && code === 'WORKSPACE_READ_ONLY')
+    return new z.errors.HaltedError(text);
   if (response.status === 429 && THROTTLE_CODES.includes(code)) {
     return new z.errors.ThrottledError(text, retryAfterOf(response));
   }
