@@ -120,7 +120,7 @@ const moveFiles = createAction({
     conflictField(
       conflictChoices('rename', 'skip', 'fail'),
       'rename',
-      'What to do when the destination already has an item with the same name.',
+      'What to do when the destination already has an item with the same name. When keeping both, a folder moved to another bucket merges into the folder already there and only its clashing files get a number.',
     ),
   ],
   sample: { status: 'done', moved: 1, skipped: 0, failed: 0, failedCodes: {} },

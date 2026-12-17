@@ -44,7 +44,7 @@
 				"value": "replace"
 			}
 		],
-		"help": "What to do when a file with this path exists: \"Fail\" stops with an error, \"Rename\" uploads it as \"name (1)\", and \"Replace\" overwrites it at the storage provider. Nubbo keeps no copy of the old file; a bucket with versioning keeps it as an older version."
+		"help": "What to do when a file with this path exists: \"Fail\" stops with an error; \"Rename\" uploads it as \"name (2)\", or the next free number if that is taken; \"Replace\" overwrites it at the storage provider. Nubbo keeps no copy of the old file; a bucket with versioning keeps it as an older version."
 	},
 	{
 		"name": "multipart",
