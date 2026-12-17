@@ -33,7 +33,11 @@ module.exports = {
         key: 'types',
         label: 'Event Types',
         list: true,
-        choices: ACTIVITY_TYPES,
+        choices: Object.entries(ACTIVITY_TYPES).map(([value, label]) => ({
+          value,
+          sample: value,
+          label,
+        })),
         helpText: 'Only these kinds of events. Leave empty for every kind.',
       },
       IGNORE_OWN_CHANGES_FIELD,
