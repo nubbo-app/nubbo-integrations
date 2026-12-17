@@ -12,7 +12,7 @@
 	"response": {
 		"iterate": {
 			"container": "{{body.data}}",
-			"condition": "{{if(parameters.prefix, indexOf(ifempty(item.file.path, emptystring), parameters.prefix) == 0, true)}}"
+			"condition": "{{if(trim(ifempty(parameters.prefix, emptystring)), indexOf(ifempty(item.file.path, emptystring), trim(parameters.prefix)) == 0, true)}}"
 		},
 		"output": {
 			"date": "{{parseDate(item.occurredAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
