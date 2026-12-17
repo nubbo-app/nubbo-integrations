@@ -16,7 +16,7 @@ The API, and so this integration, comes with the Pro and Teams plans.
 | New File Request Upload | `GET /v1/triggers/new-inbox-uploads` (file request filter) |
 | New Activity Event | `GET /v1/triggers/new-activity` (event types filter) |
 
-New File and New Activity Event skip, by default, what the same API key did («Ignore Changes Made With This Key»), so a Zap that writes to Nubbo does not trigger itself. The API leaves those events out (`excludeOwnKey=true`) before counting, so they do not count toward the monthly trigger events. File triggers carry a `downloadFile` field: the file, fetched from the storage provider through a fresh presigned link when a later step uses it.
+New File and New Activity Event skip, by default, what the same API key did («Ignore Changes Made With This Connection's API Key»), so a Zap that writes to Nubbo does not trigger itself. The API leaves those events out (`excludeOwnKey=true`) before counting, so they do not count toward the monthly trigger events. File triggers carry a `downloadFile` field: the file, fetched from the storage provider through a fresh presigned link when a later step uses it.
 
 **Actions**: Upload File, Create Folder, Rename File or Folder, Move Files or Folders, Move Files to Trash, Restore Files From Trash, Add Label to File, Remove Label From File, Download File, Create Share Link, Update Share Link, Create File Request, Update File Request, Create Gallery, Update Gallery, Create Label, Create Embed, Create Automation Rule, Pause or Resume Automation Rule, Add Folder to Project.
 
