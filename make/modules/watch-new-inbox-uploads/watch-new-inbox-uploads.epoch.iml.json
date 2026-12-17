@@ -22,6 +22,6 @@
 		"qs": {
 			"cursor": "{{body.nextCursor}}"
 		},
-		"condition": "{{body.nextCursor}}"
+		"condition": "{{body.nextCursor && pagination.page <= 3}}"
 	}
 }
