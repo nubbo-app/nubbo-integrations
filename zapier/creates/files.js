@@ -84,7 +84,7 @@ const renameFile = createAction({
   noun: 'File',
   label: 'Rename File or Folder',
   description:
-    'Renames a file or a folder. A folder rename that continues in the background returns an Operation ID instead of the folder.',
+    'Renames a file or a folder. A folder rename that continues in the background returns an Operation ID and status instead of the folder.',
   inputFields: [
     fileIdField(),
     { key: 'name', label: 'New Name', required: true, helpText: 'The new name, without a path.' },
@@ -111,7 +111,7 @@ const moveFiles = createAction({
   noun: 'File',
   label: 'Move Files or Folders',
   description:
-    'Moves files or folders of one bucket to a folder. Folder moves, large moves and moves to another bucket continue in the background and return an Operation ID.',
+    'Moves files or folders of one bucket to a folder. Folder moves, large moves and moves to another bucket continue in the background and return an Operation ID and status instead of the result.',
   inputFields: [
     fileIdsField,
     bucketField(true, 'The bucket to move them to.'),

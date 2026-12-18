@@ -2,7 +2,7 @@
 
 Background moves and renames return their operation
 
-1. Update create/rename_file and create/move_files: the Operation ID and status of a move or rename that continues in Nubbo, for example a folder move or a folder rename that stopped partway, are output fields that later steps can map. The operation finishes on its own; its state is at GET /v1/operations/{operationId}.
+1. Update create/rename_file and create/move_files: the Operation ID and status of a move or rename that continues in Nubbo, for example a folder move, a large move or a folder rename that stopped partway, are output fields that later steps can map. The operation finishes on its own; its state is at GET /v1/operations/{operationId}.
 
 ## 1.1.1
 
