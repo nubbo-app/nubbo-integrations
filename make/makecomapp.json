@@ -132,7 +132,7 @@
 			},
 			"renameFile": {
 				"label": "Rename a file or folder",
-				"description": "Renames a file or a folder. A large folder rename runs in the background and returns an operation.",
+				"description": "Renames a file or a folder. A folder rename that continues in the background returns an operation ID and status instead of the folder: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -148,7 +148,7 @@
 			},
 			"moveFiles": {
 				"label": "Move files and folders",
-				"description": "Moves files and folders to a folder, in the same bucket or another one. Large moves run in the background and return an operation.",
+				"description": "Moves files and folders to a folder, in the same bucket or another one. Folder moves, large moves and moves to another bucket continue in the background and return an operation ID and status: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",

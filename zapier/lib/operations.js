@@ -10,6 +10,7 @@ const createAction = ({
   description,
   inputFields,
   sample,
+  outputFields,
   request,
   after,
   idempotent = false,
@@ -30,6 +31,7 @@ const createAction = ({
       return after ? after(z, bundle, result) : result;
     },
     sample,
+    ...(outputFields ? { outputFields } : {}),
   },
 });
 

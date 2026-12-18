@@ -71,5 +71,10 @@
 		"name": "operationId",
 		"label": "Operation ID",
 		"type": "text"
+	},
+	{
+		"name": "status",
+		"label": "Operation status",
+		"type": "text"
 	}
 ]
