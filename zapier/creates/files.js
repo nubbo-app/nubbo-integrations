@@ -83,7 +83,8 @@ const renameFile = createAction({
   key: 'rename_file',
   noun: 'File',
   label: 'Rename File or Folder',
-  description: 'Renames a file or a folder.',
+  description:
+    'Renames a file or a folder. A folder rename that continues in the background returns an Operation ID instead of the folder.',
   inputFields: [
     fileIdField(),
     { key: 'name', label: 'New Name', required: true, helpText: 'The new name, without a path.' },
@@ -94,6 +95,10 @@ const renameFile = createAction({
     ),
   ],
   sample: FILE_SAMPLE,
+  outputFields: [
+    { key: 'operationId', label: 'Operation ID' },
+    { key: 'status', label: 'Operation Status' },
+  ],
   request: (bundle) => ({
     method: 'PATCH',
     path: `/v1/files/${idPath(bundle.inputData.fileId)}`,
@@ -106,7 +111,7 @@ const moveFiles = createAction({
   noun: 'File',
   label: 'Move Files or Folders',
   description:
-    'Moves files or folders of one bucket to a folder. Large moves continue in the background.',
+    'Moves files or folders of one bucket to a folder. Folder moves, large moves and moves to another bucket continue in the background and return an Operation ID.',
   inputFields: [
     fileIdsField,
     bucketField(true, 'The bucket to move them to.'),
@@ -124,6 +129,10 @@ const moveFiles = createAction({
     ),
   ],
   sample: { status: 'done', moved: 1, skipped: 0, failed: 0, failedCodes: {} },
+  outputFields: [
+    { key: 'operationId', label: 'Operation ID' },
+    { key: 'status', label: 'Status' },
+  ],
   request: (bundle) => ({
     path: '/v1/files/move',
     body: {
