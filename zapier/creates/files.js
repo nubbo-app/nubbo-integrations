@@ -84,7 +84,7 @@ const renameFile = createAction({
   noun: 'File',
   label: 'Rename File or Folder',
   description:
-    'Renames a file or a folder. A folder rename that continues in the background returns an Operation ID and status instead of the folder.',
+    'Renames a file or a folder. A folder rename or a rename of a very large file that continues in the background returns an Operation ID and status instead of the item.',
   inputFields: [
     fileIdField(),
     { key: 'name', label: 'New Name', required: true, helpText: 'The new name, without a path.' },

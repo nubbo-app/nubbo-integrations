@@ -132,7 +132,7 @@
 			},
 			"renameFile": {
 				"label": "Rename a file or folder",
-				"description": "Renames a file or a folder. A folder rename that continues in the background returns an operation ID and status instead of the folder: follow it with Get an operation.",
+				"description": "Renames a file or a folder. A folder rename or a rename of a very large file that continues in the background returns an operation ID and status instead of the item: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
