@@ -76,6 +76,7 @@ const createFolder = createAction({
   request: (bundle) => ({
     path: `/v1/buckets/${idPath(bundle.inputData.bucketId)}/folders`,
     body: { path: folderPathOf(bundle.inputData.path), conflict: bundle.inputData.conflict },
+    numbersNames: bundle.inputData.conflict === 'rename',
   }),
 });
 
@@ -104,6 +105,7 @@ const renameFile = createAction({
     method: 'PATCH',
     path: `/v1/files/${idPath(bundle.inputData.fileId)}`,
     body: { name: bundle.inputData.name, conflict: bundle.inputData.conflict },
+    numbersNames: bundle.inputData.conflict === 'rename',
   }),
 });
 

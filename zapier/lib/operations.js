@@ -21,12 +21,13 @@ const createAction = ({
   operation: {
     inputFields: idempotent ? [...inputFields, duplicateGuardField] : inputFields,
     perform: async (z, bundle) => {
-      const { method = 'POST', path, body, repeatable } = request(bundle);
+      const { method = 'POST', path, body, repeatable, numbersNames } = request(bundle);
       const result = await nubboRequest(z, bundle, {
         method,
         path,
         body,
         repeatable,
+        numbersNames,
         idempotencyKey: idempotent ? idempotencyKeyOf(z, bundle, key) : undefined,
       });
       return after ? after(z, bundle, result) : result;

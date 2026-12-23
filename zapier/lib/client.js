@@ -107,6 +107,7 @@ const nubboRequest = async (
     idempotencyKey,
     flow,
     repeatable = false,
+    numbersNames = false,
     missingAsNull = false,
   },
 ) => {
@@ -136,7 +137,8 @@ const nubboRequest = async (
     const { code } = bodyOf(response);
     const isWaiting =
       sawTemporary && (code === 'API_IDEMPOTENCY_IN_PROGRESS' || code === 'API_RATE_LIMITED');
-    if (!canRetry || !(isTemporary || isWaiting)) {
+    const mayNumberTwice = numbersNames && isTemporary && Boolean(code);
+    if (!canRetry || mayNumberTwice || !(isTemporary || isWaiting)) {
       throw errorOf(z, response, !isTemporary || canRunAgain);
     }
     sawTemporary = true;

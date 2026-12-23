@@ -4,7 +4,7 @@ Background moves and renames return their operation
 
 1. Update create/rename_file and create/move_files: the Operation ID and status of a move or rename that continues in Nubbo, for example a folder move, a large move or a folder rename, are output fields that later steps can map. The operation finishes on its own; its state is at GET /v1/operations/{operationId}.
 2. Update create/rename_file and create/move_files: Originals Left (sourcesLeft) is an output field too. It is true when everything reached its new place but some originals are still in the old one.
-3. Temporary 502, 503 and 504 answers are retried inside the step with growing waits, or after the wait the API asks for. A repeated call never makes a change twice.
+3. Temporary 502, 503 and 504 answers are retried inside the step with growing waits, or after the wait the API asks for. Repeated writes carry an idempotency key, so a change whose answer was lost is not made twice.
 
 ## 1.1.1
 
