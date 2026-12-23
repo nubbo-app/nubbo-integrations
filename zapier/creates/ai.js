@@ -1,6 +1,13 @@
 'use strict';
 
-const { bucketField, compact, destinationOf, fileIdsField, listOf } = require('../lib/fields');
+const {
+  bucketField,
+  compact,
+  destinationOf,
+  duplicateGuardField,
+  fileIdsField,
+  listOf,
+} = require('../lib/fields');
 const { createAction, operationFields } = require('../lib/operations');
 
 const LANGUAGES = [
@@ -49,6 +56,11 @@ const AI_KEY = 'Needs Nubbo AI on and allowed for this API key.';
 const writeDocument = createAction({
   key: 'write_ai_document',
   idempotent: true,
+  duplicateGuard: {
+    ...duplicateGuardField,
+    helpText:
+      'A value unique to each Zap run, such as the trigger item ID. If the step is repeated within 24 hours, it returns the first document. Leave empty and a repeat writes a second document and uses AI credits again.',
+  },
   noun: 'AI Document',
   label: 'Write AI Document',
   description: `Reads files and folders with Nubbo AI and writes a new Markdown document in a folder. It runs in the background and returns an Operation ID and status; Find Operation shows the Document ID. ${AI_KEY} Uses AI credits.`,

@@ -19,13 +19,14 @@ const createAction = ({
   request,
   after,
   idempotent = false,
+  duplicateGuard = duplicateGuardField,
   hidden = false,
 }) => ({
   key,
   noun,
   display: { label, description, ...(hidden ? { hidden } : {}) },
   operation: {
-    inputFields: idempotent ? [...inputFields, duplicateGuardField] : inputFields,
+    inputFields: idempotent ? [...inputFields, duplicateGuard] : inputFields,
     perform: async (z, bundle) => {
       const { method = 'POST', path, params, body, repeatable, numbersNames } = request(bundle, z);
       const result = await nubboRequest(z, bundle, {
