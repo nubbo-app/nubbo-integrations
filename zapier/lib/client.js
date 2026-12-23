@@ -188,7 +188,7 @@ const findAll = async (z, bundle, path, params, matches, maxPages = 10) => {
   for (let page = 0; page < maxPages; page++) {
     const result = await nubboRequest(z, bundle, {
       path,
-      params: { ...params, limit: PAGE_LIMIT, cursor },
+      params: { limit: PAGE_LIMIT, ...params, cursor },
     });
     found.push(...(result.data ?? []).filter(matches));
     if (!result.nextCursor) break;

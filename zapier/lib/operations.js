@@ -1,7 +1,12 @@
 'use strict';
 
-const { idempotencyKeyOf, nubboRequest } = require('./client');
+const { idempotencyKeyOf, idPath, nubboRequest } = require('./client');
 const { duplicateGuardField } = require('./fields');
+
+const operationFields = [
+  { key: 'operationId', label: 'Operation ID' },
+  { key: 'status', label: 'Operation Status' },
+];
 
 const createAction = ({
   key,
@@ -14,17 +19,19 @@ const createAction = ({
   request,
   after,
   idempotent = false,
+  hidden = false,
 }) => ({
   key,
   noun,
-  display: { label, description },
+  display: { label, description, ...(hidden ? { hidden } : {}) },
   operation: {
     inputFields: idempotent ? [...inputFields, duplicateGuardField] : inputFields,
     perform: async (z, bundle) => {
-      const { method = 'POST', path, body, repeatable, numbersNames } = request(bundle);
+      const { method = 'POST', path, params, body, repeatable, numbersNames } = request(bundle, z);
       const result = await nubboRequest(z, bundle, {
         method,
         path,
+        params,
         body,
         repeatable,
         numbersNames,
@@ -37,4 +44,19 @@ const createAction = ({
   },
 });
 
-module.exports = { createAction };
+const deleteAction = ({ key, noun, label, description, field, path, sampleId }) =>
+  createAction({
+    key,
+    noun,
+    label,
+    description,
+    inputFields: [field],
+    sample: { id: sampleId },
+    request: ({ inputData }) => ({
+      method: 'DELETE',
+      path: `${path}/${idPath(inputData[field.key])}`,
+    }),
+    after: (z, { inputData }) => ({ id: inputData[field.key] }),
+  });
+
+module.exports = { createAction, deleteAction, operationFields };
