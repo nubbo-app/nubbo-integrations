@@ -3,6 +3,47 @@
 const { bucketField, compact, destinationOf, fileIdsField, listOf } = require('../lib/fields');
 const { createAction, operationFields } = require('../lib/operations');
 
+const LANGUAGES = [
+  'Basque',
+  'Bulgarian',
+  'Catalan',
+  'Chinese (Simplified)',
+  'Chinese (Traditional)',
+  'Croatian',
+  'Czech',
+  'Danish',
+  'Dutch',
+  'English',
+  'Estonian',
+  'Finnish',
+  'French',
+  'Galician',
+  'German',
+  'Greek',
+  'Hindi',
+  'Hungarian',
+  'Indonesian',
+  'Italian',
+  'Japanese',
+  'Korean',
+  'Latvian',
+  'Lithuanian',
+  'Norwegian',
+  'Polish',
+  'Portuguese (Brazil)',
+  'Portuguese (Portugal)',
+  'Romanian',
+  'Russian',
+  'Slovak',
+  'Slovenian',
+  'Spanish',
+  'Swedish',
+  'Thai',
+  'Turkish',
+  'Ukrainian',
+  'Vietnamese',
+];
+
 const AI_KEY = 'Needs Nubbo AI on and allowed for this API key.';
 
 const writeDocument = createAction({
@@ -69,7 +110,8 @@ const writeDocument = createAction({
     {
       key: 'language',
       label: 'Language',
-      helpText: 'The language to write in, by its English name, such as `Spanish`.',
+      choices: LANGUAGES,
+      helpText: 'The language to write in. Leave empty for the language of the key owner.',
     },
     {
       key: 'timezone',
