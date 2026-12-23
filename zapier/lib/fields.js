@@ -36,7 +36,7 @@ const CONFLICT_CHOICES = {
   fail: 'Stop with an error',
   rename: 'Keep both, renaming the new one',
   skip: 'Skip it',
-  replace: 'Replace the existing file',
+  replace: 'Replace the existing file (it goes to the trash)',
 };
 
 const conflictChoices = (...keys) =>
