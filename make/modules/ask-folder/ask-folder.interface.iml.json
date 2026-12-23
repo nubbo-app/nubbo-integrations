@@ -1,0 +1,25 @@
+[
+	{
+		"name": "answer",
+		"label": "Answer",
+		"type": "text"
+	},
+	{
+		"name": "sources",
+		"label": "Sources",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "filesRead",
+		"label": "Files read",
+		"type": "number"
+	},
+	{
+		"name": "truncated",
+		"label": "Some files left out",
+		"type": "boolean"
+	}
+]

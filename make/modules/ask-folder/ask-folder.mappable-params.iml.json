@@ -1,0 +1,23 @@
+[
+	{
+		"name": "bucketId",
+		"required": true,
+		"type": "select",
+		"label": "Bucket",
+		"options": "rpc://listBuckets"
+	},
+	{
+		"name": "path",
+		"type": "text",
+		"label": "Folder",
+		"help": "For example `contracts/`. Leave it empty for the whole bucket."
+	},
+	{
+		"name": "question",
+		"required": true,
+		"type": "text",
+		"label": "Question",
+		"multiline": true,
+		"help": "Up to 500 characters."
+	}
+]

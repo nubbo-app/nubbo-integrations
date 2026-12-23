@@ -2,7 +2,7 @@
 	"fileVersion": 1,
 	"generalCodeFiles": {
 		"base": "general/base.iml.json",
-		"common": null,
+		"common": "general/common.json",
 		"readme": "general/readme.md",
 		"groups": "modules/groups.json"
 	},
@@ -1440,6 +1440,86 @@
 					"interface": "modules/remove-access/remove-access.interface.iml.json",
 					"samples": "modules/remove-access/remove-access.samples.iml.json",
 					"scope": "modules/remove-access/remove-access.scope.iml.json"
+				}
+			},
+			"processFileWithAi": {
+				"label": "Process a file with Nubbo AI",
+				"description": "Summarizes, translates, reads, tags or rewrites one file and returns the result. The file does not change. It can take up to two minutes. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/process-file-with-ai/process-file-with-ai.communication.iml.json",
+					"staticParams": "modules/process-file-with-ai/process-file-with-ai.static-params.iml.json",
+					"mappableParams": "modules/process-file-with-ai/process-file-with-ai.mappable-params.iml.json",
+					"interface": "modules/process-file-with-ai/process-file-with-ai.interface.iml.json",
+					"samples": "modules/process-file-with-ai/process-file-with-ai.samples.iml.json",
+					"scope": "modules/process-file-with-ai/process-file-with-ai.scope.iml.json"
+				}
+			},
+			"askFolder": {
+				"label": "Ask about a folder",
+				"description": "Answers a question from the files of a folder and names the files it used. It can take a few minutes. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/ask-folder/ask-folder.communication.iml.json",
+					"staticParams": "modules/ask-folder/ask-folder.static-params.iml.json",
+					"mappableParams": "modules/ask-folder/ask-folder.mappable-params.iml.json",
+					"interface": "modules/ask-folder/ask-folder.interface.iml.json",
+					"samples": "modules/ask-folder/ask-folder.samples.iml.json",
+					"scope": "modules/ask-folder/ask-folder.scope.iml.json"
+				}
+			},
+			"writeAiDocument": {
+				"label": "Write an AI document",
+				"description": "Reads files and folders with Nubbo AI and writes a new Markdown document in a folder. It runs in the background and returns an operation ID and status: Get an operation shows the AI document ID when it is done. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/write-ai-document/write-ai-document.communication.iml.json",
+					"staticParams": "modules/write-ai-document/write-ai-document.static-params.iml.json",
+					"mappableParams": "modules/write-ai-document/write-ai-document.mappable-params.iml.json",
+					"interface": "modules/write-ai-document/write-ai-document.interface.iml.json",
+					"samples": "modules/write-ai-document/write-ai-document.samples.iml.json",
+					"scope": "modules/write-ai-document/write-ai-document.scope.iml.json"
+				}
+			},
+			"getAiDocument": {
+				"label": "Get an AI document",
+				"description": "Gets an AI document and the ID of its Markdown file, to download it in a later module. Needs Nubbo AI on and allowed for this API key.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-ai-document/get-ai-document.communication.iml.json",
+					"staticParams": "modules/get-ai-document/get-ai-document.static-params.iml.json",
+					"mappableParams": "modules/get-ai-document/get-ai-document.mappable-params.iml.json",
+					"interface": "modules/get-ai-document/get-ai-document.interface.iml.json",
+					"samples": "modules/get-ai-document/get-ai-document.samples.iml.json",
+					"scope": "modules/get-ai-document/get-ai-document.scope.iml.json"
+				}
+			},
+			"getAiCredits": {
+				"label": "Get the AI credits",
+				"description": "Gets the AI credits left in the space. Reading them uses none.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-ai-credits/get-ai-credits.communication.iml.json",
+					"staticParams": "modules/get-ai-credits/get-ai-credits.static-params.iml.json",
+					"mappableParams": "modules/get-ai-credits/get-ai-credits.mappable-params.iml.json",
+					"interface": "modules/get-ai-credits/get-ai-credits.interface.iml.json",
+					"samples": "modules/get-ai-credits/get-ai-credits.samples.iml.json",
+					"scope": "modules/get-ai-credits/get-ai-credits.scope.iml.json"
 				}
 			}
 		},

@@ -1,0 +1,30 @@
+[
+	{
+		"name": "fileId",
+		"label": "File ID",
+		"type": "text"
+	},
+	{
+		"name": "action",
+		"label": "Action",
+		"type": "text"
+	},
+	{
+		"name": "output",
+		"label": "Result",
+		"type": "text"
+	},
+	{
+		"name": "tags",
+		"label": "Tags",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "incomplete",
+		"label": "Incomplete",
+		"type": "boolean"
+	}
+]

@@ -164,6 +164,16 @@
 		]
 	},
 	{
+		"label": "Nubbo AI",
+		"modules": [
+			"processFileWithAi",
+			"askFolder",
+			"writeAiDocument",
+			"getAiDocument",
+			"getAiCredits"
+		]
+	},
+	{
 		"label": "Other",
 		"modules": [
 			"makeApiCall"

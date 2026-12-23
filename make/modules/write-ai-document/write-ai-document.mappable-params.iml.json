@@ -1,0 +1,270 @@
+[
+	{
+		"name": "kind",
+		"required": true,
+		"type": "select",
+		"label": "Kind",
+		"options": [
+			{
+				"label": "Answer a question or summarize",
+				"value": "analyze",
+				"nested": [
+					{
+						"name": "question",
+						"type": "text",
+						"label": "Question",
+						"multiline": true,
+						"help": "Leave it empty for a summary."
+					}
+				]
+			},
+			{
+				"label": "Write a new document",
+				"value": "generate",
+				"nested": [
+					{
+						"name": "template",
+						"type": "select",
+						"label": "Template",
+						"options": [
+							{
+								"label": "Report",
+								"value": "report"
+							},
+							{
+								"label": "Proposal",
+								"value": "proposal"
+							},
+							{
+								"label": "Brief",
+								"value": "brief"
+							},
+							{
+								"label": "Delivery email",
+								"value": "delivery_email"
+							},
+							{
+								"label": "Gallery welcome",
+								"value": "gallery_welcome"
+							},
+							{
+								"label": "Meeting minutes",
+								"value": "minutes"
+							}
+						],
+						"help": "Fill in a template, a saved template or instructions."
+					},
+					{
+						"name": "templateId",
+						"type": "text",
+						"label": "Saved template ID",
+						"help": "A template saved in Nubbo."
+					},
+					{
+						"name": "instruction",
+						"type": "text",
+						"label": "Instructions",
+						"multiline": true,
+						"help": "What to write."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "fileIds",
+		"required": true,
+		"type": "array",
+		"label": "File and folder IDs",
+		"spec": {
+			"type": "text",
+			"label": "File or folder ID"
+		},
+		"help": "The files to read. A folder reads every file inside it."
+	},
+	{
+		"name": "destinationBucketId",
+		"required": true,
+		"type": "select",
+		"label": "Destination bucket",
+		"options": "rpc://listBuckets"
+	},
+	{
+		"name": "destinationPath",
+		"type": "text",
+		"label": "Destination folder",
+		"help": "For example `reports/`. Leave it empty for the root of the bucket."
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Document name",
+		"help": "Without extension. Leave it empty to let Nubbo choose one."
+	},
+	{
+		"name": "language",
+		"type": "select",
+		"label": "Language",
+		"options": [
+			{
+				"label": "Basque",
+				"value": "Basque"
+			},
+			{
+				"label": "Bulgarian",
+				"value": "Bulgarian"
+			},
+			{
+				"label": "Catalan",
+				"value": "Catalan"
+			},
+			{
+				"label": "Chinese (Simplified)",
+				"value": "Chinese (Simplified)"
+			},
+			{
+				"label": "Chinese (Traditional)",
+				"value": "Chinese (Traditional)"
+			},
+			{
+				"label": "Croatian",
+				"value": "Croatian"
+			},
+			{
+				"label": "Czech",
+				"value": "Czech"
+			},
+			{
+				"label": "Danish",
+				"value": "Danish"
+			},
+			{
+				"label": "Dutch",
+				"value": "Dutch"
+			},
+			{
+				"label": "English",
+				"value": "English"
+			},
+			{
+				"label": "Estonian",
+				"value": "Estonian"
+			},
+			{
+				"label": "Finnish",
+				"value": "Finnish"
+			},
+			{
+				"label": "French",
+				"value": "French"
+			},
+			{
+				"label": "Galician",
+				"value": "Galician"
+			},
+			{
+				"label": "German",
+				"value": "German"
+			},
+			{
+				"label": "Greek",
+				"value": "Greek"
+			},
+			{
+				"label": "Hindi",
+				"value": "Hindi"
+			},
+			{
+				"label": "Hungarian",
+				"value": "Hungarian"
+			},
+			{
+				"label": "Indonesian",
+				"value": "Indonesian"
+			},
+			{
+				"label": "Italian",
+				"value": "Italian"
+			},
+			{
+				"label": "Japanese",
+				"value": "Japanese"
+			},
+			{
+				"label": "Korean",
+				"value": "Korean"
+			},
+			{
+				"label": "Latvian",
+				"value": "Latvian"
+			},
+			{
+				"label": "Lithuanian",
+				"value": "Lithuanian"
+			},
+			{
+				"label": "Norwegian",
+				"value": "Norwegian"
+			},
+			{
+				"label": "Polish",
+				"value": "Polish"
+			},
+			{
+				"label": "Portuguese (Brazil)",
+				"value": "Portuguese (Brazil)"
+			},
+			{
+				"label": "Portuguese (Portugal)",
+				"value": "Portuguese (Portugal)"
+			},
+			{
+				"label": "Romanian",
+				"value": "Romanian"
+			},
+			{
+				"label": "Russian",
+				"value": "Russian"
+			},
+			{
+				"label": "Slovak",
+				"value": "Slovak"
+			},
+			{
+				"label": "Slovenian",
+				"value": "Slovenian"
+			},
+			{
+				"label": "Spanish",
+				"value": "Spanish"
+			},
+			{
+				"label": "Swedish",
+				"value": "Swedish"
+			},
+			{
+				"label": "Thai",
+				"value": "Thai"
+			},
+			{
+				"label": "Turkish",
+				"value": "Turkish"
+			},
+			{
+				"label": "Ukrainian",
+				"value": "Ukrainian"
+			},
+			{
+				"label": "Vietnamese",
+				"value": "Vietnamese"
+			}
+		],
+		"help": "The language to write in."
+	},
+	{
+		"name": "timezone",
+		"type": "timezone",
+		"label": "Time zone",
+		"help": "For the dates in the document."
+	}
+]
