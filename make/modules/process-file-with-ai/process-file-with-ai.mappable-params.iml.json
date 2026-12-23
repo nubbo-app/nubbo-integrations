@@ -259,5 +259,11 @@
 			}
 		],
 		"help": "Images: suggest tags, describe or read their text. Rewrite, expand, shorten and proofread work on text files."
+	},
+	{
+		"name": "idempotencyKey",
+		"type": "text",
+		"label": "Idempotency key",
+		"help": "A value that is different in every run and for every bundle, such as the ID of the trigger item plus the file ID. If Make repeats this module within 24 hours, Nubbo returns the first answer and does not use AI credits again. Without it, a repeat uses credits again. Do not use the same value in another module of this kind."
 	}
 ]

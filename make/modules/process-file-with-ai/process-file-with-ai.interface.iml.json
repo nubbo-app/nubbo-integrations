@@ -23,6 +23,19 @@
 		}
 	},
 	{
+		"name": "parts",
+		"label": "Parts",
+		"type": "number"
+	},
+	{
+		"name": "missingParts",
+		"label": "Missing parts",
+		"type": "array",
+		"spec": {
+			"type": "number"
+		}
+	},
+	{
 		"name": "incomplete",
 		"label": "Incomplete",
 		"type": "boolean"
