@@ -489,6 +489,19 @@
 		"help": "Only what was done with this API key."
 	},
 	{
+		"name": "prefix",
+		"type": "text",
+		"label": "Folder",
+		"help": "Only activity inside this folder, for example `invoices/`."
+	},
+	{
+		"name": "inboxId",
+		"type": "select",
+		"label": "File request",
+		"options": "rpc://listInboxes",
+		"help": "Only the activity of this file request."
+	},
+	{
 		"name": "limit",
 		"type": "uinteger",
 		"label": "Limit",

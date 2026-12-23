@@ -48,6 +48,11 @@
 		}
 	},
 	{
+		"name": "favorite",
+		"label": "Favorite",
+		"type": "boolean"
+	},
+	{
 		"name": "hidden",
 		"label": "Hidden",
 		"type": "boolean"

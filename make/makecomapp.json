@@ -69,7 +69,7 @@
 				}
 			},
 			"listFiles": {
-				"label": "List files in a folder",
+				"label": "List a folder",
 				"description": "Lists the files and folders in a folder of a bucket.",
 				"moduleType": "search",
 				"connection": "nubbo",
@@ -164,7 +164,7 @@
 			},
 			"getOperation": {
 				"label": "Get an operation",
-				"description": "Gets the progress of a move or a rename that runs in the background.",
+				"description": "Gets the progress and result of an operation that runs in the background, such as a move, a copy, a ZIP or an AI document.",
 				"moduleType": "action",
 				"actionCrud": "read",
 				"connection": "nubbo",
@@ -323,7 +323,7 @@
 				}
 			},
 			"trashFiles": {
-				"label": "Move files to the trash",
+				"label": "Move to the trash",
 				"description": "Moves files and folders to the trash.",
 				"moduleType": "action",
 				"actionCrud": "delete",
@@ -339,8 +339,8 @@
 				}
 			},
 			"restoreFiles": {
-				"label": "Restore files from the trash",
-				"description": "Restores files and folders from the trash.",
+				"label": "Restore from the trash",
+				"description": "Restores files and folders from the trash. A large restore continues in the background and returns an operation ID and status next to what is already done: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -1027,6 +1027,150 @@
 					"interface": "modules/make-api-call/make-api-call.interface.iml.json",
 					"samples": "modules/make-api-call/make-api-call.samples.iml.json",
 					"scope": "modules/make-api-call/make-api-call.scope.iml.json"
+				}
+			},
+			"copyFiles": {
+				"label": "Copy files and folders",
+				"description": "Copies files and folders to a folder, in the same bucket or another one. Folder copies, large copies and copies to another bucket continue in the background and return an operation ID and status: follow it with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/copy-files/copy-files.communication.iml.json",
+					"staticParams": "modules/copy-files/copy-files.static-params.iml.json",
+					"mappableParams": "modules/copy-files/copy-files.mappable-params.iml.json",
+					"interface": "modules/copy-files/copy-files.interface.iml.json",
+					"samples": "modules/copy-files/copy-files.samples.iml.json",
+					"scope": "modules/copy-files/copy-files.scope.iml.json"
+				}
+			},
+			"compressFiles": {
+				"label": "Compress into a ZIP",
+				"description": "Puts files and folders into a new ZIP in a folder. It runs in the background and returns an operation ID and status: Get an operation shows the file ID of the ZIP when it is done.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/compress-files/compress-files.communication.iml.json",
+					"staticParams": "modules/compress-files/compress-files.static-params.iml.json",
+					"mappableParams": "modules/compress-files/compress-files.mappable-params.iml.json",
+					"interface": "modules/compress-files/compress-files.interface.iml.json",
+					"samples": "modules/compress-files/compress-files.samples.iml.json",
+					"scope": "modules/compress-files/compress-files.scope.iml.json"
+				}
+			},
+			"addFavorites": {
+				"label": "Add to favorites",
+				"description": "Adds files and folders to the favorites of the person who created the API key.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/add-favorites/add-favorites.communication.iml.json",
+					"staticParams": "modules/add-favorites/add-favorites.static-params.iml.json",
+					"mappableParams": "modules/add-favorites/add-favorites.mappable-params.iml.json",
+					"interface": "modules/add-favorites/add-favorites.interface.iml.json",
+					"samples": "modules/add-favorites/add-favorites.samples.iml.json",
+					"scope": "modules/add-favorites/add-favorites.scope.iml.json"
+				}
+			},
+			"removeFavorites": {
+				"label": "Remove from favorites",
+				"description": "Removes files and folders from the favorites of the person who created the API key.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-favorites/remove-favorites.communication.iml.json",
+					"staticParams": "modules/remove-favorites/remove-favorites.static-params.iml.json",
+					"mappableParams": "modules/remove-favorites/remove-favorites.mappable-params.iml.json",
+					"interface": "modules/remove-favorites/remove-favorites.interface.iml.json",
+					"samples": "modules/remove-favorites/remove-favorites.samples.iml.json",
+					"scope": "modules/remove-favorites/remove-favorites.scope.iml.json"
+				}
+			},
+			"hideFiles": {
+				"label": "Hide files and folders",
+				"description": "Hides files and folders in the Nubbo file browser. A share link of a folder still includes them.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/hide-files/hide-files.communication.iml.json",
+					"staticParams": "modules/hide-files/hide-files.static-params.iml.json",
+					"mappableParams": "modules/hide-files/hide-files.mappable-params.iml.json",
+					"interface": "modules/hide-files/hide-files.interface.iml.json",
+					"samples": "modules/hide-files/hide-files.samples.iml.json",
+					"scope": "modules/hide-files/hide-files.scope.iml.json"
+				}
+			},
+			"showFiles": {
+				"label": "Show files and folders",
+				"description": "Shows hidden files and folders again in the Nubbo file browser.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/show-files/show-files.communication.iml.json",
+					"staticParams": "modules/show-files/show-files.static-params.iml.json",
+					"mappableParams": "modules/show-files/show-files.mappable-params.iml.json",
+					"interface": "modules/show-files/show-files.interface.iml.json",
+					"samples": "modules/show-files/show-files.samples.iml.json",
+					"scope": "modules/show-files/show-files.scope.iml.json"
+				}
+			},
+			"cancelOperation": {
+				"label": "Cancel an operation",
+				"description": "Stops an operation that runs in the background. What was already done stays done. Only the API key that started it can cancel it.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/cancel-operation/cancel-operation.communication.iml.json",
+					"staticParams": "modules/cancel-operation/cancel-operation.static-params.iml.json",
+					"mappableParams": "modules/cancel-operation/cancel-operation.mappable-params.iml.json",
+					"interface": "modules/cancel-operation/cancel-operation.interface.iml.json",
+					"samples": "modules/cancel-operation/cancel-operation.samples.iml.json",
+					"scope": "modules/cancel-operation/cancel-operation.scope.iml.json"
+				}
+			},
+			"deleteTrashFiles": {
+				"label": "Delete from the trash permanently",
+				"description": "Deletes files and folders of the trash for good, from Nubbo and from the bucket. This cannot be undone. Large deletes continue in the background: their operations come in Queued operations, to follow with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/delete-trash-files/delete-trash-files.communication.iml.json",
+					"staticParams": "modules/delete-trash-files/delete-trash-files.static-params.iml.json",
+					"mappableParams": "modules/delete-trash-files/delete-trash-files.mappable-params.iml.json",
+					"interface": "modules/delete-trash-files/delete-trash-files.interface.iml.json",
+					"samples": "modules/delete-trash-files/delete-trash-files.samples.iml.json",
+					"scope": "modules/delete-trash-files/delete-trash-files.scope.iml.json"
+				}
+			},
+			"emptyTrash": {
+				"label": "Empty the trash",
+				"description": "Deletes everything in the trash of a bucket for good, from Nubbo and from the bucket. This cannot be undone. A large trash continues in the background and returns an operation ID and status: follow it with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/empty-trash/empty-trash.communication.iml.json",
+					"staticParams": "modules/empty-trash/empty-trash.static-params.iml.json",
+					"mappableParams": "modules/empty-trash/empty-trash.mappable-params.iml.json",
+					"interface": "modules/empty-trash/empty-trash.interface.iml.json",
+					"samples": "modules/empty-trash/empty-trash.samples.iml.json",
+					"scope": "modules/empty-trash/empty-trash.scope.iml.json"
 				}
 			}
 		},

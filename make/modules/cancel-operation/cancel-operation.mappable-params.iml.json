@@ -1,0 +1,9 @@
+[
+	{
+		"name": "operationId",
+		"required": true,
+		"type": "text",
+		"label": "Operation ID",
+		"help": "From the module that started it."
+	}
+]

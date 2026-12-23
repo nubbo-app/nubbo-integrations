@@ -21,7 +21,14 @@
 			"createFolder",
 			"renameFile",
 			"moveFiles",
+			"copyFiles",
+			"compressFiles",
+			"addFavorites",
+			"removeFavorites",
+			"hideFiles",
+			"showFiles",
 			"getOperation",
+			"cancelOperation",
 			"getDownloadLink",
 			"addFileLabel",
 			"removeFileLabel"
@@ -43,7 +50,9 @@
 		"modules": [
 			"trashFiles",
 			"restoreFiles",
-			"listTrash"
+			"listTrash",
+			"deleteTrashFiles",
+			"emptyTrash"
 		]
 	},
 	{

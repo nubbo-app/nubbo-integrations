@@ -5,6 +5,8 @@
 		"types": "{{ifempty(join(ifempty(parameters.types, emptyarray), ','), undefined)}}",
 		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
 		"apiKeyId": "{{ifempty(parameters.apiKeyId, undefined)}}",
+		"prefix": "{{ifempty(parameters.prefix, undefined)}}",
+		"inboxId": "{{ifempty(parameters.inboxId, undefined)}}",
 		"limit": 100
 	},
 	"response": {
