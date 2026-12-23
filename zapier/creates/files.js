@@ -98,6 +98,7 @@ const renameFile = createAction({
   outputFields: [
     { key: 'operationId', label: 'Operation ID' },
     { key: 'status', label: 'Operation Status' },
+    { key: 'sourcesLeft', label: 'Originals Left', type: 'boolean' },
   ],
   request: (bundle) => ({
     method: 'PATCH',
@@ -132,6 +133,7 @@ const moveFiles = createAction({
   outputFields: [
     { key: 'operationId', label: 'Operation ID' },
     { key: 'status', label: 'Status' },
+    { key: 'sourcesLeft', label: 'Originals Left', type: 'boolean' },
   ],
   request: (bundle) => ({
     path: '/v1/files/move',
@@ -193,6 +195,7 @@ const removeFileLabel = createAction({
   sample: { ...FILE_LABELS_SAMPLE, labelIds: [] },
   request: (bundle) => ({
     method: 'DELETE',
+    repeatable: true,
     path: `/v1/files/${idPath(bundle.inputData.fileId)}/labels/${idPath(bundle.inputData.labelId)}`,
   }),
 });

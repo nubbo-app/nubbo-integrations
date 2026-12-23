@@ -1,10 +1,16 @@
 'use strict';
 
+const { randomUUID } = require('node:crypto');
+const { setTimeout: sleep } = require('node:timers/promises');
+
 const { version } = require('../package.json');
 
 const DEFAULT_BASE_URL = 'https://api.nubbo.app';
 const THROTTLE_CODES = ['API_RATE_LIMITED', 'API_TRIGGER_TOO_FREQUENT'];
 const DEFAULT_RETRY_AFTER_SECONDS = 60;
+const TEMPORARY_STATUSES = [502, 503, 504];
+const TEMPORARY_WAITS_SECONDS = [1, 2, 4, 8];
+const RETRY_WINDOW_MS = 20 * 1000;
 const PAGE_LIMIT = 100;
 
 const baseUrl = () => (process.env.NUBBO_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, '');
@@ -58,7 +64,14 @@ const retryAfterOf = (response, now = Date.now()) => {
   return seconds !== undefined && seconds > 0 ? seconds : DEFAULT_RETRY_AFTER_SECONDS;
 };
 
-const errorOf = (z, response) => {
+const retryDeadlines = new WeakMap();
+
+const startRetryWindow = (bundle) => {
+  if (!retryDeadlines.has(bundle)) retryDeadlines.set(bundle, Date.now() + RETRY_WINDOW_MS);
+  return retryDeadlines.get(bundle);
+};
+
+const errorOf = (z, response, canRunAgain = true) => {
   const body = bodyOf(response);
   const code = typeof body.code === 'string' ? body.code : `HTTP_${response.status}`;
   const base = Array.isArray(body.message)
@@ -74,7 +87,10 @@ const errorOf = (z, response) => {
   if (response.status === 401) return new z.errors.ExpiredAuthError(text);
   if (response.status === 403 && code === 'WORKSPACE_READ_ONLY')
     return new z.errors.HaltedError(text);
-  if (response.status === 429 && THROTTLE_CODES.includes(code)) {
+  const isThrottled = response.status === 429 && THROTTLE_CODES.includes(code);
+  const isTemporary =
+    TEMPORARY_STATUSES.includes(response.status) && response.getHeader('retry-after');
+  if (canRunAgain && (isThrottled || isTemporary)) {
     return new z.errors.ThrottledError(text, retryAfterOf(response));
   }
   return new z.errors.Error(text, code, response.status);
@@ -83,10 +99,22 @@ const errorOf = (z, response) => {
 const nubboRequest = async (
   z,
   bundle,
-  { method = 'GET', path, params, body, idempotencyKey, flow, missingAsNull = false },
+  {
+    method = 'GET',
+    path,
+    params,
+    body,
+    idempotencyKey,
+    flow,
+    repeatable = false,
+    missingAsNull = false,
+  },
 ) => {
+  const deadline = startRetryWindow(bundle);
   const headers = {};
-  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
+  const isKeyed = method === 'POST' || method === 'PATCH';
+  const key = idempotencyKey ?? (isKeyed ? `zapier-run-${randomUUID()}` : undefined);
+  if (key) headers['Idempotency-Key'] = key;
   if (flow) headers['X-Nubbo-Flow'] = flow;
   const request = {
     method,
@@ -97,10 +125,29 @@ const nubboRequest = async (
     throwForThrottlingEarly: false,
   };
   if (body !== undefined) request.body = body;
-  const response = await z.request(request);
-  if (response.status === 404 && missingAsNull) return null;
-  if (response.status >= 400) throw errorOf(z, response);
-  return bodyOf(response);
+  const canRetry = method === 'GET' || isKeyed || repeatable;
+  const canRunAgain = method === 'GET' || repeatable || Boolean(idempotencyKey);
+  let sawTemporary = false;
+  for (let attempt = 0; ; attempt++) {
+    const response = await z.request({ ...request, headers: { ...headers } });
+    if (response.status === 404 && missingAsNull) return null;
+    if (response.status < 400) return bodyOf(response);
+    const isTemporary = TEMPORARY_STATUSES.includes(response.status);
+    const { code } = bodyOf(response);
+    const isWaiting =
+      sawTemporary && (code === 'API_IDEMPOTENCY_IN_PROGRESS' || code === 'API_RATE_LIMITED');
+    if (!canRetry || !(isTemporary || isWaiting)) {
+      throw errorOf(z, response, !isTemporary || canRunAgain);
+    }
+    sawTemporary = true;
+    const retryAfter = secondsOf(response.getHeader('retry-after'), Date.now());
+    const wait =
+      retryAfter === undefined ? TEMPORARY_WAITS_SECONDS[attempt] : Math.max(1, retryAfter);
+    if (wait === undefined || Date.now() + wait * 1000 > deadline) {
+      throw errorOf(z, response, canRunAgain);
+    }
+    await sleep(wait * 1000);
+  }
 };
 
 const idempotencyKeyOf = (z, bundle, action, ...parts) => {
@@ -167,4 +214,5 @@ module.exports = {
   queryOf,
   retryAfterOf,
   sameName,
+  startRetryWindow,
 };
