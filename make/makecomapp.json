@@ -1521,6 +1521,22 @@
 					"samples": "modules/get-ai-credits/get-ai-credits.samples.iml.json",
 					"scope": "modules/get-ai-credits/get-ai-credits.scope.iml.json"
 				}
+			},
+			"waitForOperation": {
+				"label": "Wait until done",
+				"description": "Waits for an operation that runs in the background, such as a move, a copy, a ZIP or an AI document, and returns its result. It checks every 5 seconds and each check counts as one API request. If the time runs out, it returns the operation with Still running set to Yes. A failed or canceled operation is returned too, not as an error.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/wait-for-operation/wait-for-operation.communication.iml.json",
+					"staticParams": "modules/wait-for-operation/wait-for-operation.static-params.iml.json",
+					"mappableParams": "modules/wait-for-operation/wait-for-operation.mappable-params.iml.json",
+					"interface": "modules/wait-for-operation/wait-for-operation.interface.iml.json",
+					"samples": "modules/wait-for-operation/wait-for-operation.samples.iml.json",
+					"scope": "modules/wait-for-operation/wait-for-operation.scope.iml.json"
+				}
 			}
 		},
 		"rpc": {

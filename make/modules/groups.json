@@ -28,6 +28,7 @@
 			"hideFiles",
 			"showFiles",
 			"getOperation",
+			"waitForOperation",
 			"cancelOperation",
 			"getDownloadLink",
 			"addFileLabel",
