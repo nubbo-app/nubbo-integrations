@@ -25,6 +25,11 @@
 		"label": "Failed codes"
 	},
 	{
+		"name": "sourcesLeft",
+		"type": "boolean",
+		"label": "Originals left"
+	},
+	{
 		"name": "operationId",
 		"type": "text",
 		"label": "Operation ID"

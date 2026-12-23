@@ -68,6 +68,11 @@
 		"type": "date"
 	},
 	{
+		"name": "sourcesLeft",
+		"label": "Originals left",
+		"type": "boolean"
+	},
+	{
 		"name": "operationId",
 		"label": "Operation ID",
 		"type": "text"
