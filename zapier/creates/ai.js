@@ -1,0 +1,99 @@
+'use strict';
+
+const { bucketField, compact, destinationOf, fileIdsField, listOf } = require('../lib/fields');
+const { createAction, operationFields } = require('../lib/operations');
+
+const AI_KEY = 'Needs Nubbo AI on and allowed for this API key.';
+
+const writeDocument = createAction({
+  key: 'write_ai_document',
+  idempotent: true,
+  noun: 'AI Document',
+  label: 'Write AI Document',
+  description: `Reads files and folders with Nubbo AI and writes a new Markdown document in a folder. It runs in the background and returns an Operation ID and status; Find Operation shows the Document ID. ${AI_KEY} Uses AI credits.`,
+  inputFields: [
+    {
+      key: 'kind',
+      label: 'Kind',
+      required: true,
+      default: 'analyze',
+      choices: [
+        { value: 'analyze', sample: 'analyze', label: 'Answer a question or summarize' },
+        { value: 'generate', sample: 'generate', label: 'Write a new document' },
+      ],
+    },
+    { ...fileIdsField, helpText: 'The files to read. A folder reads every file inside it.' },
+    {
+      key: 'question',
+      label: 'Question',
+      type: 'text',
+      helpText: 'For answering a question. Leave empty for a summary.',
+    },
+    {
+      key: 'template',
+      label: 'Template',
+      choices: [
+        { value: 'report', sample: 'report', label: 'Report' },
+        { value: 'proposal', sample: 'proposal', label: 'Proposal' },
+        { value: 'brief', sample: 'brief', label: 'Brief' },
+        { value: 'delivery_email', sample: 'delivery_email', label: 'Delivery email' },
+        { value: 'gallery_welcome', sample: 'gallery_welcome', label: 'Gallery welcome' },
+        { value: 'minutes', sample: 'minutes', label: 'Meeting minutes' },
+      ],
+      helpText: 'For writing a new document. Fill in a template, a saved template or instructions.',
+    },
+    {
+      key: 'templateId',
+      label: 'Saved Template ID',
+      helpText: 'For writing a new document from a template saved in Nubbo.',
+    },
+    {
+      key: 'instruction',
+      label: 'Instructions',
+      type: 'text',
+      helpText: 'For writing a new document: what to write.',
+    },
+    bucketField(true, 'The bucket the document goes to.'),
+    {
+      key: 'path',
+      label: 'Destination Folder',
+      required: true,
+      helpText:
+        'The folder for the document, such as `reports/`. Use `/` for the top of the bucket.',
+    },
+    {
+      key: 'name',
+      label: 'Document Name',
+      helpText: 'Without extension. Leave empty to let Nubbo choose one.',
+    },
+    {
+      key: 'language',
+      label: 'Language',
+      helpText: 'The language to write in, by its English name, such as `Spanish`.',
+    },
+    {
+      key: 'timezone',
+      label: 'Time Zone',
+      helpText: 'For the dates in the document, such as `Europe/Madrid`.',
+    },
+  ],
+  sample: { operationId: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a70', status: 'queued' },
+  outputFields: operationFields,
+  request: ({ inputData }) => ({
+    path: '/v1/ai/documents',
+    body: compact({
+      kind: inputData.kind,
+      fileIds: listOf(inputData.fileIds),
+      question: inputData.question || undefined,
+      template: inputData.template || undefined,
+      templateId: inputData.templateId || undefined,
+      instruction: inputData.instruction || undefined,
+      output: destinationOf(inputData),
+      name: inputData.name || undefined,
+      language: inputData.language || undefined,
+      timezone: inputData.timezone || undefined,
+    }),
+  }),
+});
+
+module.exports = { AI_KEY, creates: [writeDocument] };

@@ -13,6 +13,8 @@ const listTriggers = require('./triggers/lists');
 const { creates: fileCreates } = require('./creates/files');
 const uploadFile = require('./creates/upload_file');
 const { creates: resourceCreates } = require('./creates/resources');
+const { creates: teamCreates } = require('./creates/team');
+const { creates: aiCreates } = require('./creates/ai');
 const searches = require('./searches');
 
 const byKey = (operations) =>
@@ -25,7 +27,7 @@ module.exports = {
   beforeRequest: [addApiKey],
   hydrators: { downloadFile: hydrateDownload },
   triggers: byKey([newFile, newInboxUpload, newActivity, ...listTriggers]),
-  creates: byKey([uploadFile, ...fileCreates, ...resourceCreates]),
+  creates: byKey([uploadFile, ...fileCreates, ...resourceCreates, ...teamCreates, ...aiCreates]),
   searches: byKey(searches),
   searchOrCreates: {
     find_label: {
