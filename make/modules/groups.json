@@ -71,6 +71,9 @@
 		"modules": [
 			"listProjects",
 			"getProject",
+			"createProject",
+			"updateProject",
+			"deleteProject",
 			"addProjectItems",
 			"removeProjectItems"
 		]

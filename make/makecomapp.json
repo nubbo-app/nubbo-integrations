@@ -418,7 +418,7 @@
 			},
 			"mergeLabels": {
 				"label": "Merge labels",
-				"description": "Merges a label into another one: its files get the other label, and it is deleted. Requires an API key with read and write access to the whole space.",
+				"description": "Merges a label into another one: its files get the other label, and it is deleted. This cannot be undone. Requires an API key with read and write access to the whole space.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -434,7 +434,7 @@
 			},
 			"deleteLabel": {
 				"label": "Delete a label",
-				"description": "Deletes a label and takes it off every file. Requires an API key with read and write access to the whole space.",
+				"description": "Deletes a label and takes it off every file. This cannot be undone. Requires an API key with read and write access to the whole space.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -591,7 +591,7 @@
 			},
 			"deleteShareLink": {
 				"label": "Delete a share link",
-				"description": "Deletes a share link.",
+				"description": "Deletes a share link. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -685,7 +685,7 @@
 			},
 			"deleteFileRequest": {
 				"label": "Delete a file request",
-				"description": "Deletes a file request.",
+				"description": "Deletes a file request. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -764,7 +764,7 @@
 			},
 			"deleteGallery": {
 				"label": "Delete a gallery",
-				"description": "Deletes a gallery.",
+				"description": "Deletes a gallery. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -843,7 +843,7 @@
 			},
 			"deleteEmbed": {
 				"label": "Delete an embed",
-				"description": "Deletes an embed.",
+				"description": "Deletes an embed. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -954,7 +954,7 @@
 			},
 			"deleteAutomationRule": {
 				"label": "Delete an automation rule",
-				"description": "Deletes an automation rule.",
+				"description": "Deletes an automation rule. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -1171,6 +1171,54 @@
 					"interface": "modules/empty-trash/empty-trash.interface.iml.json",
 					"samples": "modules/empty-trash/empty-trash.samples.iml.json",
 					"scope": "modules/empty-trash/empty-trash.scope.iml.json"
+				}
+			},
+			"createProject": {
+				"label": "Create a project",
+				"description": "Creates a project that groups folders and resources from any bucket. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/create-project/create-project.communication.iml.json",
+					"staticParams": "modules/create-project/create-project.static-params.iml.json",
+					"mappableParams": "modules/create-project/create-project.mappable-params.iml.json",
+					"interface": "modules/create-project/create-project.interface.iml.json",
+					"samples": "modules/create-project/create-project.samples.iml.json",
+					"scope": "modules/create-project/create-project.scope.iml.json"
+				}
+			},
+			"updateProject": {
+				"label": "Update a project",
+				"description": "Changes the name or color of a project, archives it or brings it back. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/update-project/update-project.communication.iml.json",
+					"staticParams": "modules/update-project/update-project.static-params.iml.json",
+					"mappableParams": "modules/update-project/update-project.mappable-params.iml.json",
+					"interface": "modules/update-project/update-project.interface.iml.json",
+					"samples": "modules/update-project/update-project.samples.iml.json",
+					"scope": "modules/update-project/update-project.scope.iml.json"
+				}
+			},
+			"deleteProject": {
+				"label": "Delete a project",
+				"description": "Deletes a project. This cannot be undone. Its files, share links and other resources stay. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/delete-project/delete-project.communication.iml.json",
+					"staticParams": "modules/delete-project/delete-project.static-params.iml.json",
+					"mappableParams": "modules/delete-project/delete-project.mappable-params.iml.json",
+					"interface": "modules/delete-project/delete-project.interface.iml.json",
+					"samples": "modules/delete-project/delete-project.samples.iml.json",
+					"scope": "modules/delete-project/delete-project.scope.iml.json"
 				}
 			}
 		},

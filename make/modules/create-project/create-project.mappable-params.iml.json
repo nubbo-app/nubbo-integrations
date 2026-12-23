@@ -1,0 +1,117 @@
+[
+	{
+		"name": "name",
+		"required": true,
+		"type": "text",
+		"label": "Name"
+	},
+	{
+		"name": "color",
+		"type": "text",
+		"label": "Color",
+		"help": "A hex color, for example `#6366f1`. Leave it empty to let Nubbo choose one."
+	},
+	{
+		"name": "folders",
+		"type": "array",
+		"label": "Folders",
+		"spec": [
+			{
+				"name": "bucketId",
+				"type": "select",
+				"label": "Bucket",
+				"options": "rpc://listBuckets",
+				"required": true
+			},
+			{
+				"name": "path",
+				"type": "text",
+				"label": "Folder",
+				"help": "The folder, for example `clients/acme/`. Enter `/` for the whole bucket.",
+				"required": true
+			}
+		],
+		"help": "The folders to put in the project."
+	},
+	{
+		"name": "resources",
+		"type": "array",
+		"label": "Resources",
+		"spec": [
+			{
+				"name": "kind",
+				"type": "select",
+				"label": "Kind",
+				"options": [
+					{
+						"label": "Share link",
+						"value": "link",
+						"nested": [
+							{
+								"name": "id",
+								"type": "select",
+								"label": "Share link",
+								"required": true,
+								"options": "rpc://listLinks"
+							}
+						]
+					},
+					{
+						"label": "File request",
+						"value": "inbox",
+						"nested": [
+							{
+								"name": "id",
+								"type": "select",
+								"label": "File request",
+								"required": true,
+								"options": "rpc://listInboxes"
+							}
+						]
+					},
+					{
+						"label": "Gallery",
+						"value": "gallery",
+						"nested": [
+							{
+								"name": "id",
+								"type": "select",
+								"label": "Gallery",
+								"required": true,
+								"options": "rpc://listGalleries"
+							}
+						]
+					},
+					{
+						"label": "Embed",
+						"value": "embed",
+						"nested": [
+							{
+								"name": "id",
+								"type": "select",
+								"label": "Embed",
+								"required": true,
+								"options": "rpc://listEmbeds"
+							}
+						]
+					},
+					{
+						"label": "Automation rule",
+						"value": "automation",
+						"nested": [
+							{
+								"name": "id",
+								"type": "select",
+								"label": "Automation rule",
+								"required": true,
+								"options": "rpc://listAutomations"
+							}
+						]
+					}
+				],
+				"required": true
+			}
+		],
+		"help": "The share links, file requests, galleries, embeds and automation rules to put in the project."
+	}
+]
