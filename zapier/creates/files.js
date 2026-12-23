@@ -115,7 +115,7 @@ const renameFile = createAction({
     fileIdField(),
     { key: 'name', label: 'New Name', required: true, helpText: 'The new name, without a path.' },
     conflictField(
-      conflictChoices('fail', 'rename'),
+      conflictChoices('fail', 'rename', 'replace'),
       'fail',
       'What to do when the new name is already taken.',
     ),
@@ -151,9 +151,9 @@ const moveFiles = createAction({
         'An existing folder to move them into, such as `invoices/paid/`. Use `/` for the top of the bucket.',
     },
     conflictField(
-      conflictChoices('rename', 'skip', 'fail'),
+      conflictChoices('rename', 'skip', 'replace', 'fail'),
       'rename',
-      'What to do when the destination already has an item with the same name. When keeping both, a folder moved to another bucket merges into the folder already there and only its clashing files get a number.',
+      'What to do when the destination already has an item with the same name. When keeping both, a folder moved to another bucket merges into the folder already there and only its clashing files get a number. When replacing, a folder merges into the one already there and only its clashing files are replaced.',
     ),
   ],
   sample: { status: 'done', moved: 1, skipped: 0, failed: 0, failedCodes: {} },
@@ -218,9 +218,9 @@ const copyFiles = createAction({
         'The folder to copy them into, such as `invoices/copies/`. Use `/` for the top of the bucket.',
     },
     conflictField(
-      conflictChoices('fail', 'rename', 'skip'),
+      conflictChoices('fail', 'rename', 'skip', 'replace'),
       'fail',
-      'What to do when the destination already has an item with the same name. When keeping both, a folder copied to another bucket merges into the folder already there and only its clashing files get a number.',
+      'What to do when the destination already has an item with the same name. When keeping both, a folder copied to another bucket merges into the folder already there and only its clashing files get a number. When replacing, a folder merges into the one already there and only its clashing files are replaced.',
     ),
   ],
   sample: { status: 'done', copied: 1, skipped: 0, failed: 0, failedCodes: {} },

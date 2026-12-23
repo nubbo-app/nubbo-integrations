@@ -19,6 +19,7 @@ Every action of the Nubbo API, and background work returns its operation
 15. Update create/rename_file and create/move_files: the Operation ID and status of a move or rename that continues in Nubbo, for example a folder move, a large move or a folder rename, are output fields that later steps can map. The operation finishes on its own; search/find_operation shows its state.
 16. Update create/rename_file and create/move_files: Originals Left (sourcesLeft) is an output field too. It is true when everything reached its new place but some originals are still in the old one.
 17. Temporary 502, 503 and 504 answers are retried inside the step with growing waits, or after the wait the API asks for. Repeated writes carry an idempotency key, so a change whose answer was lost is not made twice.
+18. Update create/rename_file and create/move_files: If the Name Is Taken can replace the existing item, which goes to the trash. create/copy_files has it too.
 
 ## 1.1.1
 

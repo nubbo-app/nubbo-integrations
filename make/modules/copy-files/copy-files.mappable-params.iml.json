@@ -39,9 +39,13 @@
 			{
 				"label": "Skip",
 				"value": "skip"
+			},
+			{
+				"label": "Replace",
+				"value": "replace"
 			}
 		],
 		"default": "fail",
-		"help": "What to do when an item with the same name is at the destination: \"Fail\" stops with an error and copies nothing; \"Rename\" copies it as \"name (2)\", or the next free number if that is taken (a folder copied to another bucket merges into the folder already there and only its clashing files get a number); \"Skip\" leaves that item out."
+		"help": "What to do when an item with the same name is at the destination: \"Fail\" stops with an error and copies nothing; \"Rename\" copies it as \"name (2)\", or the next free number if that is taken (a folder copied to another bucket merges into the folder already there and only its clashing files get a number); \"Skip\" leaves that item out; \"Replace\" sends the file that is there to the trash of Nubbo, where you can restore it (a folder merges into the one already there and only its clashing files are replaced)."
 	}
 ]
