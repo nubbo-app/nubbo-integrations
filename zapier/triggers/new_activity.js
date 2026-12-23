@@ -22,7 +22,7 @@ module.exports = {
   key: 'new_activity',
   noun: 'Activity Event',
   display: {
-    label: 'New Activity Event',
+    label: 'New Activity',
     description:
       'Triggers when something happens in your Nubbo space, such as a link created or a gallery visited.',
   },

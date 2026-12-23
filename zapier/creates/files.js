@@ -311,7 +311,7 @@ const removeFromFavorites = flagAction({
 
 const hideFiles = flagAction({
   key: 'hide_files',
-  label: 'Hide Files and Folders',
+  label: 'Hide',
   description:
     'Hides files or folders in the Nubbo file browser. A share link of a folder still includes them.',
   path: '/v1/files/hide',
@@ -320,7 +320,7 @@ const hideFiles = flagAction({
 
 const showFiles = flagAction({
   key: 'show_files',
-  label: 'Show Files and Folders',
+  label: 'Show',
   description: 'Shows hidden files or folders again in the Nubbo file browser.',
   path: '/v1/files/hide',
   body: { hidden: false },
