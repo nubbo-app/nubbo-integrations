@@ -242,7 +242,7 @@ const findOperation = {
   display: {
     label: 'Find Operation',
     description:
-      'Gets the state of an operation that runs in the background, such as a move, a ZIP or an AI document.',
+      'Gets the state and result of an operation that runs in the background, such as a move, a ZIP or an AI document. To wait for it, put this step after a Delay by Zapier step. Each check counts as one API request.',
   },
   operation: {
     inputFields: [
@@ -256,8 +256,13 @@ const findOperation = {
     perform: (z, bundle) => oneById(z, bundle, '/v1/operations', bundle.inputData.operationId),
     sample: OPERATION_DETAIL_SAMPLE,
     outputFields: [
+      { key: 'id', label: 'Operation ID' },
       { key: 'status', label: 'Status' },
       { key: 'cancelled', label: 'Canceled', type: 'boolean' },
+      { key: 'failedCount', label: 'Failed Count', type: 'integer' },
+      { key: 'failedCodes', label: 'Failed Codes' },
+      { key: 'error__code', label: 'Error Code' },
+      { key: 'error__message', label: 'Error Message' },
       { key: 'result__fileId', label: 'Result File ID' },
       { key: 'documentId', label: 'Document ID' },
       { key: 'sourcesLeft', label: 'Originals Left', type: 'boolean' },
