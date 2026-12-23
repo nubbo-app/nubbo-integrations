@@ -1094,7 +1094,7 @@
 				}
 			},
 			"hideFiles": {
-				"label": "Hide files and folders",
+				"label": "Hide",
 				"description": "Hides files and folders in the Nubbo file browser. A share link of a folder still includes them.",
 				"moduleType": "action",
 				"actionCrud": "update",
@@ -1110,7 +1110,7 @@
 				}
 			},
 			"showFiles": {
-				"label": "Show files and folders",
+				"label": "Show",
 				"description": "Shows hidden files and folders again in the Nubbo file browser.",
 				"moduleType": "action",
 				"actionCrud": "update",

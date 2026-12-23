@@ -10,7 +10,7 @@ The source of the Nubbo app for [Make](https://www.make.com). It runs on the Nub
 | Triggers (polling) | Watch new files, Watch new file request uploads, Watch new activity |
 | Account | Get the API key and quota |
 | Buckets | List buckets |
-| Files and folders | List a folder, Search files, Get a file or folder, Create a folder, Rename a file or folder, Move files and folders, Copy files and folders, Compress into a ZIP, Add to favorites, Remove from favorites, Hide files and folders, Show files and folders, Get an operation, Cancel an operation, Get a download link, Add a label to a file, Remove a label from a file |
+| Files and folders | List a folder, Search files, Get a file or folder, Create a folder, Rename a file or folder, Move files and folders, Copy files and folders, Compress into a ZIP, Add to favorites, Remove from favorites, Hide, Show, Get an operation, Cancel an operation, Get a download link, Add a label to a file, Remove a label from a file |
 | Uploads and downloads | Upload a file, Download a file, Start an upload, Sign upload parts, Complete an upload, Abort a multipart upload |
 | Trash | Move to the trash, Restore from the trash, List the trash, Delete from the trash permanently, Empty the trash |
 | Labels | List labels, Create a label, Update a label, Merge labels, Delete a label, List label groups |
