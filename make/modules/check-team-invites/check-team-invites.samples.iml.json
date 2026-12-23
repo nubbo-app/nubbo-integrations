@@ -1,0 +1,9 @@
+{
+	"conflicts": [
+		{
+			"email": "ana@example.com",
+			"code": "TEAM_INVITE_ALREADY_MEMBER",
+			"message": "That person is already part of the team"
+		}
+	]
+}

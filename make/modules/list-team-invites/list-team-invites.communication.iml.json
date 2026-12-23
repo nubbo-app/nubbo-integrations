@@ -1,0 +1,23 @@
+{
+	"url": "/team/invites",
+	"method": "GET",
+	"qs": {
+		"search": "{{ifempty(parameters.search, undefined)}}",
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": {
+			"{{...}}": "{{omit(item, 'expiresAt', 'createdAt')}}",
+			"expiresAt": "{{if(item.expiresAt, parseDate(item.expiresAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), item.expiresAt)}}",
+			"createdAt": "{{if(item.createdAt, parseDate(item.createdAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), item.createdAt)}}"
+		},
+		"limit": "{{parameters.limit}}"
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

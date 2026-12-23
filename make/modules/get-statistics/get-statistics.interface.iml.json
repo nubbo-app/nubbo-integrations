@@ -1,0 +1,284 @@
+[
+	{
+		"name": "range",
+		"label": "Range",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "from",
+				"label": "From",
+				"type": "text"
+			},
+			{
+				"name": "to",
+				"label": "To",
+				"type": "text"
+			},
+			{
+				"name": "days",
+				"label": "Days",
+				"type": "number"
+			},
+			{
+				"name": "granularity",
+				"label": "Period",
+				"type": "text"
+			},
+			{
+				"name": "historyDays",
+				"label": "History days",
+				"type": "number"
+			},
+			{
+				"name": "historySince",
+				"label": "History since",
+				"type": "text"
+			},
+			{
+				"name": "clamped",
+				"label": "Shortened",
+				"type": "boolean"
+			},
+			{
+				"name": "projectId",
+				"label": "Project ID",
+				"type": "text"
+			},
+			{
+				"name": "memberId",
+				"label": "Team member ID",
+				"type": "text"
+			},
+			{
+				"name": "bucketSince",
+				"label": "Bucket since",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "findings",
+		"label": "Findings",
+		"type": "any"
+	},
+	{
+		"name": "kpis",
+		"label": "Figures",
+		"type": "any"
+	},
+	{
+		"name": "records",
+		"label": "Records",
+		"type": "any"
+	},
+	{
+		"name": "downloadsBySource",
+		"label": "Downloads by source",
+		"type": "any"
+	},
+	{
+		"name": "bucketSeries",
+		"label": "Bucket series",
+		"type": "any"
+	},
+	{
+		"name": "totals",
+		"label": "Totals",
+		"type": "any"
+	},
+	{
+		"name": "series",
+		"label": "Series",
+		"type": "any"
+	},
+	{
+		"name": "netGrowth",
+		"label": "Net growth",
+		"type": "any"
+	},
+	{
+		"name": "bucketFlows",
+		"label": "Bucket flows",
+		"type": "any"
+	},
+	{
+		"name": "buckets",
+		"label": "Buckets",
+		"type": "any"
+	},
+	{
+		"name": "fileClasses",
+		"label": "File classes",
+		"type": "any"
+	},
+	{
+		"name": "extensions",
+		"label": "Extensions",
+		"type": "any"
+	},
+	{
+		"name": "ageBuckets",
+		"label": "Age of the files",
+		"type": "any"
+	},
+	{
+		"name": "topFoldersByBytes",
+		"label": "Largest folders",
+		"type": "any"
+	},
+	{
+		"name": "topFoldersByFiles",
+		"label": "Folders with most files",
+		"type": "any"
+	},
+	{
+		"name": "topFoldersByGrowth",
+		"label": "Fastest growing folders",
+		"type": "any"
+	},
+	{
+		"name": "largestFiles",
+		"label": "Largest files",
+		"type": "any"
+	},
+	{
+		"name": "labels",
+		"label": "Labels",
+		"type": "any"
+	},
+	{
+		"name": "encryptedSeries",
+		"label": "Encrypted series",
+		"type": "any"
+	},
+	{
+		"name": "projection",
+		"label": "Projection",
+		"type": "any"
+	},
+	{
+		"name": "transfers",
+		"label": "Transfers",
+		"type": "any"
+	},
+	{
+		"name": "byGroup",
+		"label": "By group",
+		"type": "any"
+	},
+	{
+		"name": "byActor",
+		"label": "By actor",
+		"type": "any"
+	},
+	{
+		"name": "heatmap",
+		"label": "Heatmap",
+		"type": "any"
+	},
+	{
+		"name": "operations",
+		"label": "Operations",
+		"type": "any"
+	},
+	{
+		"name": "channels",
+		"label": "Channels",
+		"type": "any"
+	},
+	{
+		"name": "links",
+		"label": "Share links",
+		"type": "any"
+	},
+	{
+		"name": "galleries",
+		"label": "Galleries",
+		"type": "any"
+	},
+	{
+		"name": "inboxes",
+		"label": "File requests",
+		"type": "any"
+	},
+	{
+		"name": "embeds",
+		"label": "Embeds",
+		"type": "any"
+	},
+	{
+		"name": "invites",
+		"label": "Invitations",
+		"type": "any"
+	},
+	{
+		"name": "visitors",
+		"label": "Visitors",
+		"type": "any"
+	},
+	{
+		"name": "credits",
+		"label": "AI credits",
+		"type": "any"
+	},
+	{
+		"name": "automations",
+		"label": "Automation rules",
+		"type": "any"
+	},
+	{
+		"name": "projects",
+		"label": "Projects",
+		"type": "any"
+	},
+	{
+		"name": "data",
+		"label": "Team members",
+		"type": "any"
+	},
+	{
+		"name": "countries",
+		"label": "Countries",
+		"type": "any"
+	},
+	{
+		"name": "devices",
+		"label": "Devices",
+		"type": "any"
+	},
+	{
+		"name": "previous",
+		"label": "Previous period",
+		"type": "any"
+	},
+	{
+		"name": "previousSeries",
+		"label": "Previous series",
+		"type": "any"
+	},
+	{
+		"name": "allTime",
+		"label": "All time",
+		"type": "any"
+	},
+	{
+		"name": "historySince",
+		"label": "History since",
+		"type": "text"
+	},
+	{
+		"name": "metric",
+		"label": "Metric",
+		"type": "text"
+	},
+	{
+		"name": "total",
+		"label": "Total",
+		"type": "number"
+	},
+	{
+		"name": "nextCursor",
+		"label": "Next cursor",
+		"type": "text"
+	}
+]

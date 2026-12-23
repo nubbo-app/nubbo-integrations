@@ -140,6 +140,30 @@
 		]
 	},
 	{
+		"label": "Statistics",
+		"modules": [
+			"getStatistics"
+		]
+	},
+	{
+		"label": "Team",
+		"modules": [
+			"listTeamMembers",
+			"updateTeamMember",
+			"getRemovalImpact",
+			"removeTeamMember",
+			"listTeamInvites",
+			"inviteToTeam",
+			"checkTeamInvites",
+			"resendTeamInvite",
+			"revokeTeamInvite",
+			"listAccess",
+			"getMemberAccess",
+			"setAccess",
+			"removeAccess"
+		]
+	},
+	{
 		"label": "Other",
 		"modules": [
 			"makeApiCall"

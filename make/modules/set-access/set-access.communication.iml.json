@@ -1,0 +1,14 @@
+{
+	"url": "/team/access",
+	"method": "PUT",
+	"body": {
+		"memberId": "{{parameters.memberId}}",
+		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
+		"folder": "{{if(parameters.folder, replace(parameters.folder, '/^\\/+|\\/+$/g', emptystring) + '/', undefined)}}",
+		"projectId": "{{ifempty(parameters.projectId, undefined)}}",
+		"level": "{{parameters.level}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

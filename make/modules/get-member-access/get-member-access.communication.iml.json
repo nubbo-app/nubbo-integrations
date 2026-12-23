@@ -1,0 +1,7 @@
+{
+	"url": "/team/members/{{parameters.memberId}}/access",
+	"method": "GET",
+	"response": {
+		"output": "{{body}}"
+	}
+}

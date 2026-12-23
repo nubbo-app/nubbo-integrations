@@ -1,0 +1,18 @@
+{
+	"url": "/team/access",
+	"method": "DELETE",
+	"qs": {
+		"memberId": "{{parameters.memberId}}",
+		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
+		"folder": "{{if(parameters.folder, replace(parameters.folder, '/^\\/+|\\/+$/g', emptystring) + '/', undefined)}}",
+		"projectId": "{{ifempty(parameters.projectId, undefined)}}"
+	},
+	"response": {
+		"output": {
+			"memberId": "{{parameters.memberId}}",
+			"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
+			"folder": "{{if(parameters.folder, replace(parameters.folder, '/^\\/+|\\/+$/g', emptystring) + '/', undefined)}}",
+			"projectId": "{{ifempty(parameters.projectId, undefined)}}"
+		}
+	}
+}

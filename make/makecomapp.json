@@ -1220,6 +1220,227 @@
 					"samples": "modules/delete-project/delete-project.samples.iml.json",
 					"scope": "modules/delete-project/delete-project.scope.iml.json"
 				}
+			},
+			"getStatistics": {
+				"label": "Get statistics",
+				"description": "Gets the figures of the space, or of one bucket, project, team member, share link, gallery or file request.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-statistics/get-statistics.communication.iml.json",
+					"staticParams": "modules/get-statistics/get-statistics.static-params.iml.json",
+					"mappableParams": "modules/get-statistics/get-statistics.mappable-params.iml.json",
+					"interface": "modules/get-statistics/get-statistics.interface.iml.json",
+					"samples": "modules/get-statistics/get-statistics.samples.iml.json",
+					"scope": "modules/get-statistics/get-statistics.scope.iml.json"
+				}
+			},
+			"listTeamMembers": {
+				"label": "List team members",
+				"description": "Lists the people of the team with their role. Teams only, with an API key for the whole team.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-team-members/list-team-members.communication.iml.json",
+					"staticParams": "modules/list-team-members/list-team-members.static-params.iml.json",
+					"mappableParams": "modules/list-team-members/list-team-members.mappable-params.iml.json",
+					"interface": "modules/list-team-members/list-team-members.interface.iml.json",
+					"samples": "modules/list-team-members/list-team-members.samples.iml.json",
+					"scope": "modules/list-team-members/list-team-members.scope.iml.json"
+				}
+			},
+			"updateTeamMember": {
+				"label": "Change the role of a team member",
+				"description": "Changes the role of a team member, who is told by email. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/update-team-member/update-team-member.communication.iml.json",
+					"staticParams": "modules/update-team-member/update-team-member.static-params.iml.json",
+					"mappableParams": "modules/update-team-member/update-team-member.mappable-params.iml.json",
+					"interface": "modules/update-team-member/update-team-member.interface.iml.json",
+					"samples": "modules/update-team-member/update-team-member.samples.iml.json",
+					"scope": "modules/update-team-member/update-team-member.scope.iml.json"
+				}
+			},
+			"getRemovalImpact": {
+				"label": "Check a team member removal",
+				"description": "Shows what removing a person from the team would leave behind or pause. It changes nothing. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-removal-impact/get-removal-impact.communication.iml.json",
+					"staticParams": "modules/get-removal-impact/get-removal-impact.static-params.iml.json",
+					"mappableParams": "modules/get-removal-impact/get-removal-impact.mappable-params.iml.json",
+					"interface": "modules/get-removal-impact/get-removal-impact.interface.iml.json",
+					"samples": "modules/get-removal-impact/get-removal-impact.samples.iml.json",
+					"scope": "modules/get-removal-impact/get-removal-impact.scope.iml.json"
+				}
+			},
+			"removeTeamMember": {
+				"label": "Remove a team member",
+				"description": "Removes a person from the team and tells them by email. This cannot be undone. What they made stays in the team and their automation rules pause. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-team-member/remove-team-member.communication.iml.json",
+					"staticParams": "modules/remove-team-member/remove-team-member.static-params.iml.json",
+					"mappableParams": "modules/remove-team-member/remove-team-member.mappable-params.iml.json",
+					"interface": "modules/remove-team-member/remove-team-member.interface.iml.json",
+					"samples": "modules/remove-team-member/remove-team-member.samples.iml.json",
+					"scope": "modules/remove-team-member/remove-team-member.scope.iml.json"
+				}
+			},
+			"listTeamInvites": {
+				"label": "List team invitations",
+				"description": "Lists the invitations to the team, newest first. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-team-invites/list-team-invites.communication.iml.json",
+					"staticParams": "modules/list-team-invites/list-team-invites.static-params.iml.json",
+					"mappableParams": "modules/list-team-invites/list-team-invites.mappable-params.iml.json",
+					"interface": "modules/list-team-invites/list-team-invites.interface.iml.json",
+					"samples": "modules/list-team-invites/list-team-invites.samples.iml.json",
+					"scope": "modules/list-team-invites/list-team-invites.scope.iml.json"
+				}
+			},
+			"inviteToTeam": {
+				"label": "Invite people to the team",
+				"description": "Sends an email invitation to join the team. Each one takes a seat. People already in the team or invited are skipped. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/invite-to-team/invite-to-team.communication.iml.json",
+					"staticParams": "modules/invite-to-team/invite-to-team.static-params.iml.json",
+					"mappableParams": "modules/invite-to-team/invite-to-team.mappable-params.iml.json",
+					"interface": "modules/invite-to-team/invite-to-team.interface.iml.json",
+					"samples": "modules/invite-to-team/invite-to-team.samples.iml.json",
+					"scope": "modules/invite-to-team/invite-to-team.scope.iml.json"
+				}
+			},
+			"checkTeamInvites": {
+				"label": "Check emails before inviting",
+				"description": "Shows which emails an invitation to the team would skip and why. It sends nothing. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/check-team-invites/check-team-invites.communication.iml.json",
+					"staticParams": "modules/check-team-invites/check-team-invites.static-params.iml.json",
+					"mappableParams": "modules/check-team-invites/check-team-invites.mappable-params.iml.json",
+					"interface": "modules/check-team-invites/check-team-invites.interface.iml.json",
+					"samples": "modules/check-team-invites/check-team-invites.samples.iml.json",
+					"scope": "modules/check-team-invites/check-team-invites.scope.iml.json"
+				}
+			},
+			"resendTeamInvite": {
+				"label": "Resend a team invitation",
+				"description": "Sends an invitation again with a new link. The previous link stops working. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/resend-team-invite/resend-team-invite.communication.iml.json",
+					"staticParams": "modules/resend-team-invite/resend-team-invite.static-params.iml.json",
+					"mappableParams": "modules/resend-team-invite/resend-team-invite.mappable-params.iml.json",
+					"interface": "modules/resend-team-invite/resend-team-invite.interface.iml.json",
+					"samples": "modules/resend-team-invite/resend-team-invite.samples.iml.json",
+					"scope": "modules/resend-team-invite/resend-team-invite.scope.iml.json"
+				}
+			},
+			"revokeTeamInvite": {
+				"label": "Revoke a team invitation",
+				"description": "Cancels an invitation, so its link stops working and its seat is free again. This cannot be undone. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/revoke-team-invite/revoke-team-invite.communication.iml.json",
+					"staticParams": "modules/revoke-team-invite/revoke-team-invite.static-params.iml.json",
+					"mappableParams": "modules/revoke-team-invite/revoke-team-invite.mappable-params.iml.json",
+					"interface": "modules/revoke-team-invite/revoke-team-invite.interface.iml.json",
+					"samples": "modules/revoke-team-invite/revoke-team-invite.samples.iml.json",
+					"scope": "modules/revoke-team-invite/revoke-team-invite.scope.iml.json"
+				}
+			},
+			"listAccess": {
+				"label": "List who has access",
+				"description": "Lists the people who reach a bucket, a folder or a project and how. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-access/list-access.communication.iml.json",
+					"staticParams": "modules/list-access/list-access.static-params.iml.json",
+					"mappableParams": "modules/list-access/list-access.mappable-params.iml.json",
+					"interface": "modules/list-access/list-access.interface.iml.json",
+					"samples": "modules/list-access/list-access.samples.iml.json",
+					"scope": "modules/list-access/list-access.scope.iml.json"
+				}
+			},
+			"getMemberAccess": {
+				"label": "Get the access of a team member",
+				"description": "Gets the buckets, folders and projects a team member reaches. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-member-access/get-member-access.communication.iml.json",
+					"staticParams": "modules/get-member-access/get-member-access.static-params.iml.json",
+					"mappableParams": "modules/get-member-access/get-member-access.mappable-params.iml.json",
+					"interface": "modules/get-member-access/get-member-access.interface.iml.json",
+					"samples": "modules/get-member-access/get-member-access.samples.iml.json",
+					"scope": "modules/get-member-access/get-member-access.scope.iml.json"
+				}
+			},
+			"setAccess": {
+				"label": "Give or change access",
+				"description": "Gives a team member access to a bucket, a folder or a project, or changes its level. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/set-access/set-access.communication.iml.json",
+					"staticParams": "modules/set-access/set-access.static-params.iml.json",
+					"mappableParams": "modules/set-access/set-access.mappable-params.iml.json",
+					"interface": "modules/set-access/set-access.interface.iml.json",
+					"samples": "modules/set-access/set-access.samples.iml.json",
+					"scope": "modules/set-access/set-access.scope.iml.json"
+				}
+			},
+			"removeAccess": {
+				"label": "Remove access",
+				"description": "Takes away the access a team member was given to a bucket, a folder or a project. Access that comes from elsewhere stays. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-access/remove-access.communication.iml.json",
+					"staticParams": "modules/remove-access/remove-access.static-params.iml.json",
+					"mappableParams": "modules/remove-access/remove-access.mappable-params.iml.json",
+					"interface": "modules/remove-access/remove-access.interface.iml.json",
+					"samples": "modules/remove-access/remove-access.samples.iml.json",
+					"scope": "modules/remove-access/remove-access.scope.iml.json"
+				}
 			}
 		},
 		"rpc": {
@@ -1302,6 +1523,24 @@
 				"codeFiles": {
 					"communication": "rpcs/list-automations/list-automations.communication.iml.json",
 					"params": "rpcs/list-automations/list-automations.params.iml.json"
+				}
+			},
+			"listMembers": {
+				"label": "List team members",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/list-members/list-members.communication.iml.json",
+					"params": "rpcs/list-members/list-members.params.iml.json"
+				}
+			},
+			"listInvites": {
+				"label": "List team invitations",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/list-invites/list-invites.communication.iml.json",
+					"params": "rpcs/list-invites/list-invites.params.iml.json"
 				}
 			}
 		},

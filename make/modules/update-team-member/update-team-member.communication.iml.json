@@ -1,0 +1,14 @@
+{
+	"url": "/team/members/{{parameters.memberId}}",
+	"method": "PATCH",
+	"body": {
+		"role": "{{parameters.role}}"
+	},
+	"response": {
+		"output": {
+			"{{...}}": "{{omit(body, 'joinedAt', 'lastActiveAt')}}",
+			"joinedAt": "{{if(body.joinedAt, parseDate(body.joinedAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), body.joinedAt)}}",
+			"lastActiveAt": "{{if(body.lastActiveAt, parseDate(body.lastActiveAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), body.lastActiveAt)}}"
+		}
+	}
+}

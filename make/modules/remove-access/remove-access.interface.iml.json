@@ -1,0 +1,22 @@
+[
+	{
+		"name": "memberId",
+		"label": "Team member ID",
+		"type": "text"
+	},
+	{
+		"name": "bucketId",
+		"label": "Bucket ID",
+		"type": "text"
+	},
+	{
+		"name": "folder",
+		"label": "Folder",
+		"type": "text"
+	},
+	{
+		"name": "projectId",
+		"label": "Project ID",
+		"type": "text"
+	}
+]

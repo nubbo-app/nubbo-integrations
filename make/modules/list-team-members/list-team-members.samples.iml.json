@@ -1,0 +1,17 @@
+{
+	"id": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0",
+	"name": "Ana García",
+	"email": "ana@example.com",
+	"role": "MEMBER",
+	"joinedAt": "2026-10-01T10:00:00.000Z",
+	"lastActiveAt": "2026-11-14T09:00:00.000Z",
+	"access": {
+		"all": false,
+		"buckets": 1,
+		"projects": 1,
+		"folders": 0,
+		"manage": 0,
+		"edit": 2,
+		"view": 0
+	}
+}
