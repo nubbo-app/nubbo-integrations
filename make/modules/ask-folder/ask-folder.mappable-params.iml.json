@@ -7,10 +7,32 @@
 		"options": "rpc://listBuckets"
 	},
 	{
-		"name": "path",
-		"type": "text",
-		"label": "Folder",
-		"help": "For example `contracts/`. Leave it empty for the whole bucket."
+		"name": "scope",
+		"required": true,
+		"type": "select",
+		"label": "Ask about",
+		"options": [
+			{
+				"label": "Folder",
+				"value": "folder",
+				"nested": [
+					{
+						"name": "path",
+						"required": true,
+						"type": "text",
+						"label": "Folder",
+						"validate": {
+							"pattern": "^(?=[\\s\\S]*[^\\s/.])[\\s\\S]+$"
+						},
+						"help": "For example `contracts/`. For the whole bucket choose Whole bucket above."
+					}
+				]
+			},
+			{
+				"label": "Whole bucket",
+				"value": "bucket"
+			}
+		]
 	},
 	{
 		"name": "question",

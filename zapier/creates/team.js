@@ -1,7 +1,14 @@
 'use strict';
 
 const { idPath } = require('../lib/client');
-const { bucketField, compact, folderPathOf, listOf } = require('../lib/fields');
+const {
+  assertPlaceChosen,
+  bucketField,
+  compact,
+  folderPathOf,
+  listOf,
+  wholeBucketField,
+} = require('../lib/fields');
 const { createAction, deleteAction } = require('../lib/operations');
 const { INVITE_SAMPLE, MEMBER_ACCESS_SAMPLE, MEMBER_SAMPLE } = require('../lib/samples');
 
@@ -68,6 +75,19 @@ const accessPlaceOf = (inputData) =>
     projectId: inputData.projectId || undefined,
     folder: folderPathOf(inputData.folder) || undefined,
   });
+
+const changedPlaceOf = (z, inputData) => {
+  if (inputData.bucketId) {
+    assertPlaceChosen(z, inputData.wholeBucket === true, [inputData.folder]);
+  }
+  return accessPlaceOf(inputData.wholeBucket ? { ...inputData, folder: undefined } : inputData);
+};
+
+const changedPlaceFields = accessPlaceFields.flatMap((field) =>
+  field.key === 'folder'
+    ? [{ ...field, helpText: 'A folder of the bucket, such as `clients/acme/`.' }, wholeBucketField]
+    : [field],
+);
 
 const invitedAccessOf = (inputData) => {
   const { level } = inputData;
@@ -184,15 +204,15 @@ const setAccess = createAction({
   noun: 'Access',
   label: 'Give or Change Access',
   description: `Gives a team member access to a bucket, a folder or a project, or changes its level. ${TEAM_KEY}`,
-  inputFields: [memberIdField, ...accessPlaceFields, levelField(true)],
+  inputFields: [memberIdField, ...changedPlaceFields, levelField(true)],
   sample: MEMBER_ACCESS_SAMPLE,
-  request: ({ inputData }) => ({
+  request: ({ inputData }, z) => ({
     method: 'PUT',
     path: '/v1/team/access',
     repeatable: true,
     body: {
       memberId: inputData.memberId,
-      ...accessPlaceOf(inputData),
+      ...changedPlaceOf(z, inputData),
       level: inputData.level,
     },
   }),
@@ -203,14 +223,14 @@ const removeAccess = createAction({
   noun: 'Access',
   label: 'Remove Access',
   description: `Takes away the access a team member was given to a bucket, a folder or a project. Access that comes from elsewhere stays. ${TEAM_KEY}`,
-  inputFields: [memberIdField, ...accessPlaceFields],
+  inputFields: [memberIdField, ...changedPlaceFields],
   sample: { memberId: MEMBER_SAMPLE.id, bucketId: MEMBER_ACCESS_SAMPLE.buckets[0].bucketId },
-  request: ({ inputData }) => ({
+  request: ({ inputData }, z) => ({
     method: 'DELETE',
     path: '/v1/team/access',
-    params: { memberId: inputData.memberId, ...accessPlaceOf(inputData) },
+    params: { memberId: inputData.memberId, ...changedPlaceOf(z, inputData) },
   }),
-  after: (z, { inputData }) => ({ memberId: inputData.memberId, ...accessPlaceOf(inputData) }),
+  after: (z, { inputData }) => ({ memberId: inputData.memberId, ...changedPlaceOf(z, inputData) }),
 });
 
 module.exports = {

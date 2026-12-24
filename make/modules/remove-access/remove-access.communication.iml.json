@@ -4,14 +4,14 @@
 	"qs": {
 		"memberId": "{{parameters.memberId}}",
 		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
-		"folder": "{{if(parameters.folder, replace(parameters.folder, '/^\\/+|\\/+$/g', emptystring) + '/', undefined)}}",
+		"folder": "{{if(parameters.element == 'bucket', undefined, if(parameters.element == 'project', undefined, replace(parameters.folder, '/^[\\s\\/]+|[\\s\\/]+$/g', emptystring) + '/'))}}",
 		"projectId": "{{ifempty(parameters.projectId, undefined)}}"
 	},
 	"response": {
 		"output": {
 			"memberId": "{{parameters.memberId}}",
 			"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
-			"folder": "{{if(parameters.folder, replace(parameters.folder, '/^\\/+|\\/+$/g', emptystring) + '/', undefined)}}",
+			"folder": "{{if(parameters.element == 'bucket', undefined, if(parameters.element == 'project', undefined, replace(parameters.folder, '/^[\\s\\/]+|[\\s\\/]+$/g', emptystring) + '/'))}}",
 			"projectId": "{{ifempty(parameters.projectId, undefined)}}"
 		}
 	}

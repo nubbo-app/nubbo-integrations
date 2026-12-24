@@ -112,6 +112,35 @@ const folderPathOf = (value) => {
   return path && !path.endsWith('/') ? `${path}/` : path;
 };
 
+const isBucketRoot = (value) =>
+  String(value ?? '')
+    .split('/')
+    .every((part) => ['', '.'].includes(part.trim()));
+
+const wholeBucketField = {
+  key: 'wholeBucket',
+  label: 'Whole Bucket',
+  type: 'boolean',
+  helpText: 'Yes acts on the whole bucket. Otherwise fill in Folder.',
+};
+
+const assertPlaceChosen = (z, wholeBucket, folders) => {
+  if (wholeBucket && folders.some((folder) => !isBucketRoot(folder))) {
+    throw new z.errors.Error(
+      'Choose the whole bucket or fill in Folder, not both.',
+      'ZAPIER_WHOLE_BUCKET_AND_FOLDER',
+      400,
+    );
+  }
+  if (!wholeBucket && (folders.length === 0 || folders.some(isBucketRoot))) {
+    throw new z.errors.Error(
+      'Folder is empty. Fill it in, or set Whole Bucket to yes.',
+      'ZAPIER_FOLDER_REQUIRED',
+      400,
+    );
+  }
+};
+
 const destinationOf = ({ bucketId, path }) => ({
   bucketId,
   path: path === '/' ? '' : folderPathOf(path),
@@ -125,6 +154,8 @@ const duplicateGuardField = {
 };
 
 module.exports = {
+  assertPlaceChosen,
+  wholeBucketField,
   booleanOf,
   duplicateGuardField,
   bucketField,

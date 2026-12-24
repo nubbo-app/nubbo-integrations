@@ -7,24 +7,61 @@
 		"options": "rpc://listMembers"
 	},
 	{
-		"name": "bucketId",
+		"name": "element",
+		"required": true,
 		"type": "select",
-		"label": "Bucket",
-		"options": "rpc://listBuckets",
-		"help": "Choose a bucket or a project."
-	},
-	{
-		"name": "folder",
-		"type": "text",
-		"label": "Folder",
-		"help": "A folder of the bucket, for example `clients/acme/`. Leave it empty for the whole bucket."
-	},
-	{
-		"name": "projectId",
-		"type": "select",
-		"label": "Project",
-		"options": "rpc://listProjects",
-		"help": "Choose a project or a bucket."
+		"label": "Access to",
+		"options": [
+			{
+				"label": "Folder",
+				"value": "folder",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"required": true
+					},
+					{
+						"name": "folder",
+						"required": true,
+						"type": "text",
+						"label": "Folder",
+						"validate": {
+							"pattern": "^(?=[\\s\\S]*[^\\s/.])[\\s\\S]+$"
+						},
+						"help": "A folder of the bucket, for example `clients/acme/`. For the whole bucket choose Whole bucket above."
+					}
+				]
+			},
+			{
+				"label": "Whole bucket",
+				"value": "bucket",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"required": true
+					}
+				]
+			},
+			{
+				"label": "Project",
+				"value": "project",
+				"nested": [
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"required": true
+					}
+				]
+			}
+		]
 	},
 	{
 		"name": "level",

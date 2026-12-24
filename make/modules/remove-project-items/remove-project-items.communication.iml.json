@@ -2,7 +2,8 @@
 	"url": "/projects/{{parameters.projectId}}/items",
 	"method": "DELETE",
 	"body": {
-		"{{...}}": "{{omit(parameters, 'projectId')}}"
+		"{{...}}": "{{omit(parameters, 'projectId', 'folders', 'wholeBuckets')}}",
+		"folders": "{{if(parameters.wholeBuckets, merge(ifempty(parameters.folders, emptyarray), parameters.wholeBuckets), parameters.folders)}}"
 	},
 	"response": {
 		"output": {

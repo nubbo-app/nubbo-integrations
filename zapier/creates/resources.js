@@ -2,6 +2,7 @@
 
 const { idPath } = require('../lib/client');
 const {
+  assertPlaceChosen,
   booleanOf,
   bucketField,
   clearField,
@@ -15,6 +16,7 @@ const {
   listOf,
   numberOf,
   passwordField,
+  wholeBucketField,
 } = require('../lib/fields');
 const { createAction, deleteAction } = require('../lib/operations');
 
@@ -269,6 +271,22 @@ const projectItemFields = [
     list: true,
   })),
 ];
+
+const chosenItemFields = projectItemFields.flatMap((field) => {
+  if (field.key === 'path') {
+    return [{ ...field, helpText: 'A folder of that bucket, such as `clients/acme/`.' }];
+  }
+  return field.key === 'morePaths' ? [field, wholeBucketField] : [field];
+});
+
+const chosenItemsOf = (z, inputData) => {
+  const wholeBucket = inputData.wholeBucket === true;
+  const folders = [inputData.path, ...(listOf(inputData.morePaths) ?? [])].filter(Boolean);
+  if (inputData.bucketId || wholeBucket || folders.length > 0) {
+    assertPlaceChosen(z, wholeBucket, folders);
+  }
+  return wholeBucket ? { ...inputData, path: '/', morePaths: undefined } : inputData;
+};
 
 const projectItemsOf = (inputData) => {
   const paths = [inputData.path, ...(listOf(inputData.morePaths) ?? [])].filter(Boolean);
@@ -828,7 +846,7 @@ const createAutomation = createAction({
     {
       key: 'folderPrefix',
       label: 'Folder',
-      helpText: 'The folder the rule watches, such as `inbox/`.',
+      helpText: 'The folder the rule watches, such as `inbox/`. Leave empty for the whole bucket.',
     },
     {
       ...inboxIdField(false),
@@ -1056,15 +1074,15 @@ const createProject = createAction({
       label: 'Color',
       helpText: 'A hex color such as `#6366f1`. Leave empty for a color from the palette.',
     },
-    ...projectItemFields,
+    ...chosenItemFields,
   ],
   sample: PROJECT_SAMPLE,
-  request: ({ inputData }) => ({
+  request: ({ inputData }, z) => ({
     path: '/v1/projects',
     body: compact({
       name: inputData.name,
       color: inputData.color || undefined,
-      ...projectItemsOf(inputData),
+      ...projectItemsOf(chosenItemsOf(z, inputData)),
     }),
   }),
 });
@@ -1150,12 +1168,12 @@ const removeProjectItems = createAction({
   label: 'Remove Items From Project',
   description:
     'Takes folders and resources out of a project. The files and resources stay. Needs a key that reads and writes the whole space.',
-  inputFields: [projectIdField, ...projectItemFields],
+  inputFields: [projectIdField, ...chosenItemFields],
   sample: PROJECT_SAMPLE,
   request: ({ inputData }, z) => ({
     method: 'DELETE',
     path: `/v1/projects/${idPath(inputData.projectId)}/items`,
-    body: requiredItemsOf(z, inputData),
+    body: requiredItemsOf(z, chosenItemsOf(z, inputData)),
   }),
 });
 

@@ -22,11 +22,42 @@
 				"name": "path",
 				"type": "text",
 				"label": "Folder",
-				"help": "The folder, for example `clients/acme/`. Enter `/` for the whole bucket.",
-				"required": true
+				"help": "The folder, for example `clients/acme/`. For a whole bucket use Whole buckets below.",
+				"required": true,
+				"validate": {
+					"pattern": "^(?=[\\s\\S]*[^\\s/.])[\\s\\S]+$"
+				}
 			}
 		],
 		"help": "The folders to remove."
+	},
+	{
+		"name": "wholeBuckets",
+		"type": "array",
+		"label": "Whole buckets",
+		"spec": [
+			{
+				"name": "bucketId",
+				"type": "select",
+				"label": "Bucket",
+				"options": "rpc://listBuckets",
+				"required": true
+			},
+			{
+				"name": "path",
+				"type": "select",
+				"label": "Items",
+				"required": true,
+				"default": "/",
+				"options": [
+					{
+						"label": "The whole bucket",
+						"value": "/"
+					}
+				]
+			}
+		],
+		"help": "Buckets to remove as a whole."
 	},
 	{
 		"name": "resources",

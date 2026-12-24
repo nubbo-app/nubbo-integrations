@@ -6,7 +6,7 @@
 	},
 	"body": {
 		"bucketId": "{{parameters.bucketId}}",
-		"path": "{{ifempty(parameters.path, emptystring)}}",
+		"path": "{{if(parameters.scope == 'bucket', '/', parameters.path)}}",
 		"question": "{{parameters.question}}"
 	},
 	"response": {
