@@ -8,7 +8,9 @@ const {
   fileIdsField,
   listOf,
 } = require('../lib/fields');
+const { nubboRequest } = require('../lib/client');
 const { createAction, operationFields } = require('../lib/operations');
+const { AI_CREDITS_SAMPLE } = require('../lib/samples');
 
 const LANGUAGES = [
   'Basque',
@@ -150,4 +152,18 @@ const writeDocument = createAction({
   }),
 });
 
-module.exports = { AI_KEY, creates: [writeDocument] };
+const getAiCredits = {
+  key: 'get_ai_credits',
+  noun: 'AI Credits',
+  display: {
+    label: 'Get AI Credits',
+    description: 'Gets the AI credits left in the space. Reading them uses none.',
+  },
+  operation: {
+    inputFields: [],
+    perform: (z, bundle) => nubboRequest(z, bundle, { path: '/v1/ai/credits' }),
+    sample: AI_CREDITS_SAMPLE,
+  },
+};
+
+module.exports = { AI_KEY, creates: [writeDocument, getAiCredits] };

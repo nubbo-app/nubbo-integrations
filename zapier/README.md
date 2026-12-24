@@ -32,7 +32,7 @@ New File and New Activity skip, by default, what the same API key did («Ignore 
 | Labels | Create, Update and Delete Label, Merge Labels |
 | Projects | Create, Update and Delete Project, Archive or Restore Project, Add Items to Project, Remove Items From Project |
 | Team | Invite People to Team, Resend Team Invitation, Revoke Team Invitation, Change Team Member Role, Remove Team Member, Give or Change Access, Remove Access |
-| Nubbo AI | Write AI Document |
+| Nubbo AI | Write AI Document, Get AI Credits |
 
 **Searches**:
 
@@ -43,7 +43,7 @@ New File and New Activity skip, by default, what the same API key did («Ignore 
 | Labels | Find Label (with Find or Create Label), Find Label Group |
 | Activity | Find Activity, Get Statistics |
 | Team | Find Team Member, Find Team Member Access, Check Team Member Removal, Find Team Invitation, Check Emails Before Inviting, Find Who Has Access |
-| Nubbo AI | Find AI Document, Get AI Credits |
+| Nubbo AI | Find AI Document |
 
 The team steps work in teams only, with a key for the whole team whose creator is an owner or admin. The Nubbo AI steps need Nubbo AI on and allowed for the API key. Delete steps cannot be undone.
 

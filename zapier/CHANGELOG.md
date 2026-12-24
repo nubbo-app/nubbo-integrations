@@ -6,7 +6,7 @@ Every action of the Nubbo API, and background work returns its operation
 2. Add create/update_label, create/delete_label, create/merge_labels, create/delete_link, create/delete_inbox, create/delete_gallery, create/update_embed, create/delete_embed, create/update_automation, create/delete_automation, create/pause_automation and create/resume_automation.
 3. Add create/create_project, create/update_project, create/archive_project, create/delete_project and create/remove_project_items.
 4. Add create/invite_people, create/resend_invite, create/revoke_invite, create/change_member_role, create/remove_member, create/set_access and create/remove_access, and search/find_member, search/find_member_access, search/check_member_removal, search/find_invite, search/check_invites and search/find_access. They work in teams only, with an API key for the whole team.
-5. Add create/write_ai_document, search/find_ai_document and search/get_ai_credits, for API keys that may use Nubbo AI.
+5. Add create/write_ai_document, create/get_ai_credits and search/find_ai_document, for API keys that may use Nubbo AI.
 6. Add search/find_operation, which follows work that runs in the background, and search/get_statistics.
 7. Add search/find_bucket, search/list_folder, search/find_trash, search/find_label_group, search/find_inbox_uploads, search/find_embed, search/find_automation, search/find_archived_project and search/find_activity.
 8. Update create/update_link, create/update_inbox and create/update_gallery: every setting can be changed, and Remove clears the optional ones.
