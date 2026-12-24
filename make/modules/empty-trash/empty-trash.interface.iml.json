@@ -1,0 +1,27 @@
+[
+	{
+		"name": "status",
+		"label": "Status",
+		"type": "text"
+	},
+	{
+		"name": "deleted",
+		"label": "Deleted",
+		"type": "number"
+	},
+	{
+		"name": "failed",
+		"label": "Failed",
+		"type": "number"
+	},
+	{
+		"name": "failedCodes",
+		"label": "Failed codes",
+		"type": "any"
+	},
+	{
+		"name": "operationId",
+		"label": "Operation ID",
+		"type": "text"
+	}
+]

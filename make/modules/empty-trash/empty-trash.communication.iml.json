@@ -1,0 +1,10 @@
+{
+	"url": "/trash/empty",
+	"method": "POST",
+	"body": {
+		"bucketId": "{{parameters.bucketId}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

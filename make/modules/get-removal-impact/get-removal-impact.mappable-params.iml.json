@@ -1,0 +1,9 @@
+[
+	{
+		"name": "memberId",
+		"required": true,
+		"type": "select",
+		"label": "Team member",
+		"options": "rpc://listMembers"
+	}
+]

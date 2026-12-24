@@ -1,0 +1,15 @@
+{
+	"id": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ad0",
+	"email": "leo@example.com",
+	"role": "MEMBER",
+	"status": "PENDING",
+	"buckets": 1,
+	"projects": 0,
+	"folders": 0,
+	"expiresAt": "2026-11-21T09:00:00.000Z",
+	"createdAt": "2026-11-14T09:00:00.000Z",
+	"invitedBy": {
+		"id": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0",
+		"name": "Ana García"
+	}
+}

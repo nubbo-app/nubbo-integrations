@@ -1,0 +1,43 @@
+[
+	{
+		"name": "fileId",
+		"label": "File ID",
+		"type": "text"
+	},
+	{
+		"name": "action",
+		"label": "Action",
+		"type": "text"
+	},
+	{
+		"name": "output",
+		"label": "Result",
+		"type": "text"
+	},
+	{
+		"name": "tags",
+		"label": "Tags",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "parts",
+		"label": "Parts",
+		"type": "number"
+	},
+	{
+		"name": "missingParts",
+		"label": "Missing parts",
+		"type": "array",
+		"spec": {
+			"type": "number"
+		}
+	},
+	{
+		"name": "incomplete",
+		"label": "Incomplete",
+		"type": "boolean"
+	}
+]

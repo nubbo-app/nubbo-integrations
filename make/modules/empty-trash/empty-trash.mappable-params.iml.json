@@ -1,0 +1,9 @@
+[
+	{
+		"name": "bucketId",
+		"required": true,
+		"type": "select",
+		"label": "Bucket",
+		"options": "rpc://listBuckets"
+	}
+]

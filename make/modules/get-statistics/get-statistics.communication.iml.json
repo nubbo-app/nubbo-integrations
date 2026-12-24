@@ -1,0 +1,18 @@
+{
+	"url": "/stats/{{switch(parameters.kind, 'overview', 'overview', 'storage', 'storage', 'activity', 'activity', 'deliveries', 'deliveries', 'ai', 'ai', 'members', 'members', 'member_projects', 'members/' + parameters.memberId + '/projects', 'project_members', 'projects/' + parameters.projectId + '/members', 'link', 'links/' + parameters.linkId, 'gallery', 'galleries/' + parameters.galleryId, 'inbox', 'inboxes/' + parameters.inboxId)}}",
+	"method": "GET",
+	"qs": {
+		"from": "{{if(parameters.from, formatDate(parameters.from, 'YYYY-MM-DD'), undefined)}}",
+		"to": "{{if(parameters.to, formatDate(parameters.to, 'YYYY-MM-DD'), undefined)}}",
+		"granularity": "{{ifempty(parameters.granularity, undefined)}}",
+		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
+		"projectId": "{{if(parameters.kind == 'project_members', undefined, ifempty(parameters.projectId, undefined))}}",
+		"memberId": "{{if(parameters.kind == 'member_projects', undefined, ifempty(parameters.memberId, undefined))}}",
+		"metric": "{{ifempty(parameters.metric, undefined)}}",
+		"limit": "{{ifempty(parameters.limit, undefined)}}",
+		"cursor": "{{ifempty(parameters.cursor, undefined)}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

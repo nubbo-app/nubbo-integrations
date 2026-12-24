@@ -1,0 +1,16 @@
+{
+	"canUse": true,
+	"aiEnabled": true,
+	"remaining": 850,
+	"monthly": {
+		"granted": 1000,
+		"used": 150,
+		"remaining": 850,
+		"resetsAt": "2026-12-01T00:00:00.000Z"
+	},
+	"purchased": {
+		"remaining": 0,
+		"nextExpiry": null
+	},
+	"member": null
+}

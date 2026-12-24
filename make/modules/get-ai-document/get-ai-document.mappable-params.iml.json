@@ -1,0 +1,9 @@
+[
+	{
+		"name": "documentId",
+		"required": true,
+		"type": "text",
+		"label": "AI document ID",
+		"help": "From Get an operation, once the operation is done."
+	}
+]

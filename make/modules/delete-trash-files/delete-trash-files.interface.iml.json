@@ -1,0 +1,57 @@
+[
+	{
+		"name": "done",
+		"label": "Done",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "failed",
+		"label": "Failed",
+		"type": "array",
+		"spec": [
+			{
+				"name": "fileId",
+				"label": "File or folder ID",
+				"type": "text"
+			},
+			{
+				"name": "code",
+				"label": "Code",
+				"type": "text"
+			},
+			{
+				"name": "message",
+				"label": "Message",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "queued",
+		"label": "Queued operations",
+		"type": "array",
+		"spec": [
+			{
+				"name": "operationId",
+				"label": "Operation ID",
+				"type": "text"
+			},
+			{
+				"name": "status",
+				"label": "Status",
+				"type": "text"
+			},
+			{
+				"name": "fileIds",
+				"label": "File and folder IDs",
+				"type": "array",
+				"spec": {
+					"type": "text"
+				}
+			}
+		]
+	}
+]

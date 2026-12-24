@@ -1,0 +1,148 @@
+[
+	{
+		"name": "emails",
+		"required": true,
+		"type": "array",
+		"label": "Emails",
+		"spec": {
+			"type": "email",
+			"label": "Email"
+		}
+	},
+	{
+		"name": "role",
+		"required": true,
+		"type": "select",
+		"label": "Role",
+		"options": [
+			{
+				"label": "Admin",
+				"value": "ADMIN"
+			},
+			{
+				"label": "Member",
+				"value": "MEMBER"
+			},
+			{
+				"label": "Viewer",
+				"value": "VIEWER"
+			}
+		],
+		"help": "Admins reach everything, so they take no buckets, projects or folders."
+	},
+	{
+		"name": "buckets",
+		"type": "array",
+		"label": "Buckets",
+		"spec": [
+			{
+				"name": "bucketId",
+				"required": true,
+				"type": "select",
+				"label": "Bucket",
+				"options": "rpc://listBuckets"
+			},
+			{
+				"name": "level",
+				"required": true,
+				"type": "select",
+				"label": "Access level",
+				"options": [
+					{
+						"label": "View",
+						"value": "VIEW"
+					},
+					{
+						"label": "Edit",
+						"value": "EDIT"
+					},
+					{
+						"label": "Manage",
+						"value": "MANAGE"
+					}
+				],
+				"help": "Edit also changes files. Manage also manages access."
+			}
+		],
+		"help": "The buckets the person reaches on joining."
+	},
+	{
+		"name": "folders",
+		"type": "array",
+		"label": "Folders",
+		"spec": [
+			{
+				"name": "bucketId",
+				"required": true,
+				"type": "select",
+				"label": "Bucket",
+				"options": "rpc://listBuckets"
+			},
+			{
+				"name": "folder",
+				"required": true,
+				"type": "text",
+				"label": "Folder",
+				"help": "A folder ending in `/`, for example `clients/acme/`."
+			},
+			{
+				"name": "level",
+				"required": true,
+				"type": "select",
+				"label": "Access level",
+				"options": [
+					{
+						"label": "View",
+						"value": "VIEW"
+					},
+					{
+						"label": "Edit",
+						"value": "EDIT"
+					},
+					{
+						"label": "Manage",
+						"value": "MANAGE"
+					}
+				],
+				"help": "Edit also changes files. Manage also manages access."
+			}
+		],
+		"help": "The folders the person reaches on joining."
+	},
+	{
+		"name": "projects",
+		"type": "array",
+		"label": "Projects",
+		"spec": [
+			{
+				"name": "projectId",
+				"required": true,
+				"type": "select",
+				"label": "Project",
+				"options": "rpc://listProjects"
+			},
+			{
+				"name": "level",
+				"required": true,
+				"type": "select",
+				"label": "Access level",
+				"options": [
+					{
+						"label": "View",
+						"value": "VIEW"
+					},
+					{
+						"label": "Edit",
+						"value": "EDIT"
+					},
+					{
+						"label": "Manage",
+						"value": "MANAGE"
+					}
+				],
+				"help": "Edit also changes files. Manage also manages access."
+			}
+		],
+		"help": "The projects the person reaches on joining."
+	}
+]

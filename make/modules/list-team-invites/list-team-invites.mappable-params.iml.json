@@ -1,0 +1,14 @@
+[
+	{
+		"name": "search",
+		"type": "text",
+		"label": "Email"
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"default": 10,
+		"help": "The maximum number of results to be worked with during one execution cycle."
+	}
+]

@@ -1,0 +1,21 @@
+{
+	"url": "/team/invites",
+	"method": "GET",
+	"qs": {
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": {
+			"label": "{{item.email}}",
+			"value": "{{item.id}}"
+		},
+		"limit": 300
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

@@ -10,6 +10,42 @@
 	"body": "{{parameters.body}}",
 	"type": "text",
 	"response": {
+		"error": {
+			"400": {
+				"type": "DataError",
+				"message": "[400] {{body.code}}: {{body.message}}"
+			},
+			"401": {
+				"type": "InvalidAccessTokenError",
+				"message": "[401] {{body.code}}: {{body.message}}"
+			},
+			"403": {
+				"type": "{{if(body.code == 'WORKSPACE_READ_ONLY', 'ConnectionError', if(contains(split('ACCOUNT_SUSPENDED,WORKSPACE_SUSPENDED,WORKSPACE_DRAFT_INACTIVE,WORKSPACE_DISSOLVING,API_PLAN_REQUIRED,API_KEY_MCP_ONLY,API_KEY_READ_ONLY,API_KEY_WHOLE_SPACE_REQUIRED', ','), body.code), 'InvalidConfigurationError', 'DataError'))}}",
+				"message": "[403] {{body.code}}: {{body.message}}"
+			},
+			"404": {
+				"type": "DataError",
+				"message": "[404] {{body.code}}: {{body.message}}"
+			},
+			"409": {
+				"type": "DataError",
+				"message": "[409] {{body.code}}: {{body.message}}"
+			},
+			"410": {
+				"type": "InvalidConfigurationError",
+				"message": "[410] {{body.code}}: {{body.message}}"
+			},
+			"422": {
+				"type": "DataError",
+				"message": "[422] {{body.code}}: {{body.message}}"
+			},
+			"429": {
+				"type": "RateLimitError",
+				"message": "[429] {{body.code}}: {{body.message}}. Retry after {{ifempty(headers.`retry-after`, 60)}} seconds."
+			},
+			"type": "{{if(statusCode < 500, 'RuntimeError', if(parameters.method == 'GET', 'ConnectionError', 'DataError'))}}",
+			"message": "[{{statusCode}}] {{ifempty(body.code, 'ERROR')}}: {{ifempty(body.message, 'Nubbo or the storage provider did not answer as expected')}}{{if(statusCode < 500, emptystring, if(parameters.method == 'GET', emptystring, '. Nubbo may have made this change. Check it in Nubbo before you run this module again.'))}}"
+		},
 		"output": {
 			"body": "{{body}}",
 			"headers": "{{headers}}",

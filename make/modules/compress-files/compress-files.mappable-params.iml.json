@@ -1,0 +1,50 @@
+[
+	{
+		"name": "fileIds",
+		"required": true,
+		"type": "array",
+		"label": "File and folder IDs",
+		"spec": {
+			"type": "text",
+			"label": "File or folder ID"
+		},
+		"help": "The IDs of the files and folders, from a search, a list or a trigger."
+	},
+	{
+		"name": "destinationBucketId",
+		"required": true,
+		"type": "select",
+		"label": "Destination bucket",
+		"options": "rpc://listBuckets"
+	},
+	{
+		"name": "destinationPath",
+		"type": "text",
+		"label": "Destination folder",
+		"help": "An existing folder, for example `archive/2026/`. Leave it empty for the root of the bucket. Create the folder first if it does not exist."
+	},
+	{
+		"name": "name",
+		"required": true,
+		"type": "text",
+		"label": "ZIP name",
+		"help": "Without a path. Nubbo adds `.zip` when it is missing."
+	},
+	{
+		"name": "conflict",
+		"type": "select",
+		"label": "If the name is taken",
+		"options": [
+			{
+				"label": "Fail",
+				"value": "fail"
+			},
+			{
+				"label": "Rename",
+				"value": "rename"
+			}
+		],
+		"default": "fail",
+		"help": "What to do when the folder already has a file with this name: \"Fail\" stops with an error; \"Rename\" names the ZIP \"name (2).zip\", or the next free number if that is taken."
+	}
+]

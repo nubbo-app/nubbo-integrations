@@ -1,0 +1,13 @@
+[
+	{
+		"name": "fileIds",
+		"required": true,
+		"type": "array",
+		"label": "File and folder IDs",
+		"spec": {
+			"type": "text",
+			"label": "File or folder ID"
+		},
+		"help": "The IDs of the files and folders, from a search, a list or a trigger."
+	}
+]

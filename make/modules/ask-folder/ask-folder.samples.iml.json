@@ -1,0 +1,9 @@
+{
+	"answer": "Two contracts end before March: Acme and Contoso.",
+	"sources": [
+		"contracts/2026/acme.pdf",
+		"contracts/2026/contoso.pdf"
+	],
+	"filesRead": 12,
+	"truncated": false
+}

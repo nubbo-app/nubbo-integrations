@@ -1,6 +1,6 @@
 'use strict';
 
-const { idPath, idempotencyKeyOf, nubboRequest } = require('../lib/client');
+const { idPath, idempotencyKeyOf, nubboRequest, startRetryWindow } = require('../lib/client');
 const {
   bucketField,
   conflictChoices,
@@ -53,6 +53,7 @@ const contentOf = async (z, value) => {
 
 const perform = async (z, bundle) => {
   const { bucketId, folder, fileName, contentType, conflict } = bundle.inputData;
+  startRetryWindow(bundle);
   const content = await contentOf(z, bundle.inputData.file);
   const name = String(fileName || content.name || '').trim();
   if (!name) {

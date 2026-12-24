@@ -54,4 +54,23 @@ module.exports = [
     id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ac0',
     name: 'File invoices by month',
   }),
+  listTrigger('embed_list', 'Embed', '/v1/embeds', (embed) => embed.name, {
+    id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0',
+    name: 'Upload box',
+  }),
+  listTrigger('label_group_list', 'Label Group', '/v1/label-groups', (group) => group.name, {
+    id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64',
+    name: 'Billing',
+  }),
+  listTrigger(
+    'member_list',
+    'Team Member',
+    '/v1/team/members',
+    (member) => member.name || member.email,
+    { id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0', name: 'Ana García' },
+  ),
+  listTrigger('invite_list', 'Team Invitation', '/v1/team/invites', (invite) => invite.email, {
+    id: '0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ad0',
+    name: 'leo@example.com',
+  }),
 ];

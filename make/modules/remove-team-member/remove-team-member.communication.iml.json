@@ -1,0 +1,9 @@
+{
+	"url": "/team/members/{{parameters.memberId}}",
+	"method": "DELETE",
+	"response": {
+		"output": {
+			"id": "{{parameters.memberId}}"
+		}
+	}
+}

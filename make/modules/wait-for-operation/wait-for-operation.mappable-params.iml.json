@@ -1,0 +1,20 @@
+[
+	{
+		"name": "operationId",
+		"required": true,
+		"type": "text",
+		"label": "Operation ID",
+		"help": "The operation ID that the module that started it returned, for example \"Move files and folders\"."
+	},
+	{
+		"name": "maxWait",
+		"type": "uinteger",
+		"label": "Maximum wait",
+		"default": 30,
+		"validate": {
+			"min": 5,
+			"max": 240
+		},
+		"help": "In seconds, from 5 to 240. If the operation can take longer, check Still running and add another Wait until done."
+	}
+]

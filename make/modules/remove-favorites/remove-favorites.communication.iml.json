@@ -1,0 +1,11 @@
+{
+	"url": "/files/favorite",
+	"method": "POST",
+	"body": {
+		"fileIds": "{{parameters.fileIds}}",
+		"favorite": false
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

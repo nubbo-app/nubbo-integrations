@@ -1,0 +1,93 @@
+[
+	{
+		"name": "memberId",
+		"label": "Team member ID",
+		"type": "text"
+	},
+	{
+		"name": "name",
+		"label": "Name",
+		"type": "text"
+	},
+	{
+		"name": "email",
+		"label": "Email",
+		"type": "text"
+	},
+	{
+		"name": "role",
+		"label": "Role",
+		"type": "text"
+	},
+	{
+		"name": "level",
+		"label": "Level",
+		"type": "text"
+	},
+	{
+		"name": "source",
+		"label": "Source",
+		"type": "text"
+	},
+	{
+		"name": "viaBucket",
+		"label": "Through bucket",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "bucketId",
+				"label": "Bucket ID",
+				"type": "text"
+			},
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "viaFolder",
+		"label": "Through folder",
+		"type": "text"
+	},
+	{
+		"name": "viaProject",
+		"label": "Through project",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "projectId",
+				"label": "Project ID",
+				"type": "text"
+			},
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "alsoBuckets",
+		"label": "Also in buckets",
+		"type": "array",
+		"spec": [
+			{
+				"name": "bucketId",
+				"label": "Bucket ID",
+				"type": "text"
+			},
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			},
+			{
+				"name": "level",
+				"label": "Level",
+				"type": "text"
+			}
+		]
+	}
+]

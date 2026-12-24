@@ -51,6 +51,32 @@
 		"help": "Also list items hidden in Nubbo."
 	},
 	{
+		"name": "hidden",
+		"type": "select",
+		"label": "Hidden items",
+		"options": [
+			{
+				"label": "Include them",
+				"value": "include"
+			},
+			{
+				"label": "Only hidden items",
+				"value": "only"
+			},
+			{
+				"label": "Leave them out",
+				"value": "exclude"
+			}
+		],
+		"help": "Hidden items are left out when it is empty. It wins over \"Include hidden items\"."
+	},
+	{
+		"name": "favoritesOnly",
+		"type": "boolean",
+		"label": "Only favorites",
+		"help": "The favorites of the person who created the API key."
+	},
+	{
 		"name": "limit",
 		"type": "uinteger",
 		"label": "Limit",

@@ -1,0 +1,95 @@
+[
+	{
+		"name": "canUse",
+		"label": "Can use Nubbo AI",
+		"type": "boolean"
+	},
+	{
+		"name": "aiEnabled",
+		"label": "Nubbo AI on",
+		"type": "boolean"
+	},
+	{
+		"name": "remaining",
+		"label": "Remaining",
+		"type": "number"
+	},
+	{
+		"name": "monthly",
+		"label": "Monthly credits",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "granted",
+				"label": "Granted",
+				"type": "number"
+			},
+			{
+				"name": "used",
+				"label": "Used",
+				"type": "number"
+			},
+			{
+				"name": "remaining",
+				"label": "Remaining",
+				"type": "number"
+			},
+			{
+				"name": "resetsAt",
+				"label": "Resets at",
+				"type": "date"
+			}
+		]
+	},
+	{
+		"name": "purchased",
+		"label": "Purchased credits",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "remaining",
+				"label": "Remaining",
+				"type": "number"
+			},
+			{
+				"name": "nextExpiry",
+				"label": "Next expiry",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "date",
+						"label": "Date",
+						"type": "text"
+					},
+					{
+						"name": "credits",
+						"label": "Credits",
+						"type": "number"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "member",
+		"label": "Your limit in the team",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "used",
+				"label": "Used",
+				"type": "number"
+			},
+			{
+				"name": "limit",
+				"label": "Limit",
+				"type": "number"
+			},
+			{
+				"name": "resetsAt",
+				"label": "Resets at",
+				"type": "text"
+			}
+		]
+	}
+]

@@ -1,0 +1,366 @@
+[
+	{
+		"name": "kind",
+		"required": true,
+		"type": "select",
+		"label": "Statistics",
+		"options": [
+			{
+				"label": "Overview",
+				"value": "overview",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"help": "Only the figures of this project. Needs a key for the whole space."
+					},
+					{
+						"name": "memberId",
+						"type": "select",
+						"label": "Team member",
+						"options": "rpc://listMembers",
+						"help": "Only what this person did. Teams only, with a key for the whole team. Do not combine it with a project."
+					}
+				]
+			},
+			{
+				"label": "Storage",
+				"value": "storage",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"help": "Only the figures of this project. Needs a key for the whole space."
+					}
+				]
+			},
+			{
+				"label": "Activity",
+				"value": "activity",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"help": "Only the figures of this project. Needs a key for the whole space."
+					},
+					{
+						"name": "memberId",
+						"type": "select",
+						"label": "Team member",
+						"options": "rpc://listMembers",
+						"help": "Only what this person did. Teams only, with a key for the whole team. Do not combine it with a project."
+					}
+				]
+			},
+			{
+				"label": "Share links, galleries, file requests and embeds",
+				"value": "deliveries",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"help": "Only the figures of this project. Needs a key for the whole space."
+					}
+				]
+			},
+			{
+				"label": "AI credits and automation rules",
+				"value": "ai",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "projectId",
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects",
+						"help": "Only the figures of this project. Needs a key for the whole space."
+					}
+				]
+			},
+			{
+				"label": "Team members",
+				"value": "members",
+				"nested": [
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "metric",
+						"type": "select",
+						"label": "Metric",
+						"options": [
+							{
+								"label": "Uploads",
+								"value": "uploads"
+							},
+							{
+								"label": "Uploaded size",
+								"value": "upload_bytes"
+							},
+							{
+								"label": "Downloads",
+								"value": "downloads"
+							},
+							{
+								"label": "Shared items",
+								"value": "shared"
+							},
+							{
+								"label": "Received files",
+								"value": "received"
+							},
+							{
+								"label": "AI credits",
+								"value": "ai_credits"
+							},
+							{
+								"label": "Automation rules",
+								"value": "rules"
+							}
+						],
+						"help": "The figure people are ranked by. Uploads when it is empty."
+					},
+					{
+						"name": "limit",
+						"type": "uinteger",
+						"label": "People per page",
+						"help": "Up to 100, highest first."
+					},
+					{
+						"name": "cursor",
+						"type": "text",
+						"label": "Cursor",
+						"help": "The next cursor of the previous page."
+					}
+				]
+			},
+			{
+				"label": "Projects of a team member",
+				"value": "member_projects",
+				"nested": [
+					{
+						"name": "memberId",
+						"required": true,
+						"type": "select",
+						"label": "Team member",
+						"options": "rpc://listMembers"
+					},
+					{
+						"name": "metric",
+						"type": "select",
+						"label": "Metric",
+						"options": [
+							{
+								"label": "Uploads",
+								"value": "uploads"
+							},
+							{
+								"label": "Uploaded size",
+								"value": "upload_bytes"
+							},
+							{
+								"label": "Shared items",
+								"value": "shared"
+							},
+							{
+								"label": "Received files",
+								"value": "received"
+							},
+							{
+								"label": "AI credits",
+								"value": "ai_credits"
+							},
+							{
+								"label": "Automation rules",
+								"value": "rules"
+							}
+						],
+						"help": "The figure people are ranked by. Uploads when it is empty."
+					}
+				]
+			},
+			{
+				"label": "Team members of a project",
+				"value": "project_members",
+				"nested": [
+					{
+						"name": "projectId",
+						"required": true,
+						"type": "select",
+						"label": "Project",
+						"options": "rpc://listProjects"
+					},
+					{
+						"name": "bucketId",
+						"type": "select",
+						"label": "Bucket",
+						"options": "rpc://listBuckets",
+						"help": "Only the figures of this bucket."
+					},
+					{
+						"name": "metric",
+						"type": "select",
+						"label": "Metric",
+						"options": [
+							{
+								"label": "Uploads",
+								"value": "uploads"
+							},
+							{
+								"label": "Uploaded size",
+								"value": "upload_bytes"
+							},
+							{
+								"label": "Shared items",
+								"value": "shared"
+							},
+							{
+								"label": "Received files",
+								"value": "received"
+							},
+							{
+								"label": "AI credits",
+								"value": "ai_credits"
+							},
+							{
+								"label": "Automation rules",
+								"value": "rules"
+							}
+						],
+						"help": "The figure people are ranked by. Uploads when it is empty."
+					},
+					{
+						"name": "limit",
+						"type": "uinteger",
+						"label": "People per page",
+						"help": "Up to 100, highest first."
+					},
+					{
+						"name": "cursor",
+						"type": "text",
+						"label": "Cursor",
+						"help": "The next cursor of the previous page."
+					}
+				]
+			},
+			{
+				"label": "One share link",
+				"value": "link",
+				"nested": [
+					{
+						"name": "linkId",
+						"required": true,
+						"type": "select",
+						"label": "Share link",
+						"options": "rpc://listLinks"
+					}
+				]
+			},
+			{
+				"label": "One gallery",
+				"value": "gallery",
+				"nested": [
+					{
+						"name": "galleryId",
+						"required": true,
+						"type": "select",
+						"label": "Gallery",
+						"options": "rpc://listGalleries"
+					}
+				]
+			},
+			{
+				"label": "One file request",
+				"value": "inbox",
+				"nested": [
+					{
+						"name": "inboxId",
+						"required": true,
+						"type": "select",
+						"label": "File request",
+						"options": "rpc://listInboxes"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "from",
+		"type": "date",
+		"label": "From",
+		"time": false,
+		"help": "The first day. Leave it empty for the last 30 days."
+	},
+	{
+		"name": "to",
+		"type": "date",
+		"label": "To",
+		"time": false,
+		"help": "The last day. Today when it is empty."
+	},
+	{
+		"name": "granularity",
+		"type": "select",
+		"label": "Period",
+		"options": [
+			{
+				"label": "Day",
+				"value": "day"
+			},
+			{
+				"label": "Week",
+				"value": "week"
+			},
+			{
+				"label": "Month",
+				"value": "month"
+			}
+		]
+	}
+]

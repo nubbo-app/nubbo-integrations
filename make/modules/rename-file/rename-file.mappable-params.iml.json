@@ -25,8 +25,12 @@
 			{
 				"label": "Rename",
 				"value": "rename"
+			},
+			{
+				"label": "Replace",
+				"value": "replace"
 			}
 		],
-		"help": "What to do when the name is taken: \"Fail\" stops with an error; \"Rename\" uses \"name (2)\", or the next free number if that is taken."
+		"help": "What to do when the name is taken: \"Fail\" stops with an error; \"Rename\" uses \"name (2)\", or the next free number if that is taken; \"Replace\" sends the item that has the name to the trash of Nubbo, where you can restore it."
 	}
 ]
