@@ -1913,6 +1913,134 @@
 					{
 						"local": "makeApiCall",
 						"remote": "makeApiCall"
+					},
+					{
+						"local": "copyFiles",
+						"remote": "copyFiles"
+					},
+					{
+						"local": "compressFiles",
+						"remote": "compressFiles"
+					},
+					{
+						"local": "addFavorites",
+						"remote": "addFavorites"
+					},
+					{
+						"local": "removeFavorites",
+						"remote": "removeFavorites"
+					},
+					{
+						"local": "hideFiles",
+						"remote": "hideFiles"
+					},
+					{
+						"local": "showFiles",
+						"remote": "showFiles"
+					},
+					{
+						"local": "cancelOperation",
+						"remote": "cancelOperation"
+					},
+					{
+						"local": "deleteTrashFiles",
+						"remote": "deleteTrashFiles"
+					},
+					{
+						"local": "emptyTrash",
+						"remote": "emptyTrash"
+					},
+					{
+						"local": "createProject",
+						"remote": "createProject"
+					},
+					{
+						"local": "updateProject",
+						"remote": "updateProject"
+					},
+					{
+						"local": "deleteProject",
+						"remote": "deleteProject"
+					},
+					{
+						"local": "getStatistics",
+						"remote": "getStatistics"
+					},
+					{
+						"local": "listTeamMembers",
+						"remote": "listTeamMembers"
+					},
+					{
+						"local": "updateTeamMember",
+						"remote": "updateTeamMember"
+					},
+					{
+						"local": "getRemovalImpact",
+						"remote": "getRemovalImpact"
+					},
+					{
+						"local": "removeTeamMember",
+						"remote": "removeTeamMember"
+					},
+					{
+						"local": "listTeamInvites",
+						"remote": "listTeamInvites"
+					},
+					{
+						"local": "inviteToTeam",
+						"remote": "inviteToTeam"
+					},
+					{
+						"local": "checkTeamInvites",
+						"remote": "checkTeamInvites"
+					},
+					{
+						"local": "resendTeamInvite",
+						"remote": "resendTeamInvite"
+					},
+					{
+						"local": "revokeTeamInvite",
+						"remote": "revokeTeamInvite"
+					},
+					{
+						"local": "listAccess",
+						"remote": "listAccess"
+					},
+					{
+						"local": "getMemberAccess",
+						"remote": "getMemberAccess"
+					},
+					{
+						"local": "setAccess",
+						"remote": "setAccess"
+					},
+					{
+						"local": "removeAccess",
+						"remote": "removeAccess"
+					},
+					{
+						"local": "processFileWithAi",
+						"remote": "processFileWithAi"
+					},
+					{
+						"local": "askFolder",
+						"remote": "askFolder"
+					},
+					{
+						"local": "writeAiDocument",
+						"remote": "writeAiDocument"
+					},
+					{
+						"local": "getAiDocument",
+						"remote": "getAiDocument"
+					},
+					{
+						"local": "getAiCredits",
+						"remote": "getAiCredits"
+					},
+					{
+						"local": "waitForOperation",
+						"remote": "waitForOperation"
 					}
 				],
 				"rpc": [
@@ -1951,6 +2079,14 @@
 					{
 						"local": "listAutomations",
 						"remote": "listAutomations"
+					},
+					{
+						"local": "listMembers",
+						"remote": "listMembers"
+					},
+					{
+						"local": "listInvites",
+						"remote": "listInvites"
 					}
 				],
 				"function": []
