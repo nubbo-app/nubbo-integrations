@@ -41,7 +41,7 @@
 				"value": "application/json"
 			}
 		],
-		"help": "The app adds the authorization header. Add `Idempotency-Key` so that a retried create runs only once.",
+		"help": "The app adds the authorization header. Add `Idempotency-Key` so that a create you run again with the same key within 24 hours runs only once.",
 		"spec": [
 			{
 				"name": "key",

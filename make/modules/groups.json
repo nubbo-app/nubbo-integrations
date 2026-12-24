@@ -21,7 +21,15 @@
 			"createFolder",
 			"renameFile",
 			"moveFiles",
+			"copyFiles",
+			"compressFiles",
+			"addFavorites",
+			"removeFavorites",
+			"hideFiles",
+			"showFiles",
 			"getOperation",
+			"waitForOperation",
+			"cancelOperation",
 			"getDownloadLink",
 			"addFileLabel",
 			"removeFileLabel"
@@ -43,7 +51,9 @@
 		"modules": [
 			"trashFiles",
 			"restoreFiles",
-			"listTrash"
+			"listTrash",
+			"deleteTrashFiles",
+			"emptyTrash"
 		]
 	},
 	{
@@ -62,6 +72,9 @@
 		"modules": [
 			"listProjects",
 			"getProject",
+			"createProject",
+			"updateProject",
+			"deleteProject",
 			"addProjectItems",
 			"removeProjectItems"
 		]
@@ -125,6 +138,40 @@
 		"modules": [
 			"watchNewActivity",
 			"listActivity"
+		]
+	},
+	{
+		"label": "Statistics",
+		"modules": [
+			"getStatistics"
+		]
+	},
+	{
+		"label": "Team",
+		"modules": [
+			"listTeamMembers",
+			"updateTeamMember",
+			"getRemovalImpact",
+			"removeTeamMember",
+			"listTeamInvites",
+			"inviteToTeam",
+			"checkTeamInvites",
+			"resendTeamInvite",
+			"revokeTeamInvite",
+			"listAccess",
+			"getMemberAccess",
+			"setAccess",
+			"removeAccess"
+		]
+	},
+	{
+		"label": "Nubbo AI",
+		"modules": [
+			"processFileWithAi",
+			"askFolder",
+			"writeAiDocument",
+			"getAiDocument",
+			"getAiCredits"
 		]
 	},
 	{

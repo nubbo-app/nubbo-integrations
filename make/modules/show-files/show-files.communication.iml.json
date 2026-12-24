@@ -1,0 +1,11 @@
+{
+	"url": "/files/hide",
+	"method": "POST",
+	"body": {
+		"fileIds": "{{parameters.fileIds}}",
+		"hidden": false
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

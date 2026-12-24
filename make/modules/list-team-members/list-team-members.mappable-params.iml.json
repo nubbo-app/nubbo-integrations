@@ -1,0 +1,71 @@
+[
+	{
+		"name": "search",
+		"type": "text",
+		"label": "Name or email"
+	},
+	{
+		"name": "role",
+		"type": "select",
+		"label": "Role",
+		"options": [
+			{
+				"label": "Owner",
+				"value": "OWNER"
+			},
+			{
+				"label": "Admin",
+				"value": "ADMIN"
+			},
+			{
+				"label": "Member",
+				"value": "MEMBER"
+			},
+			{
+				"label": "Viewer",
+				"value": "VIEWER"
+			}
+		]
+	},
+	{
+		"name": "sort",
+		"type": "select",
+		"label": "Sort by",
+		"options": [
+			{
+				"label": "Role",
+				"value": "role"
+			},
+			{
+				"label": "Name",
+				"value": "name"
+			},
+			{
+				"label": "Last active",
+				"value": "lastActive"
+			}
+		]
+	},
+	{
+		"name": "order",
+		"type": "select",
+		"label": "Order",
+		"options": [
+			{
+				"label": "Ascending",
+				"value": "asc"
+			},
+			{
+				"label": "Descending",
+				"value": "desc"
+			}
+		]
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"default": 10,
+		"help": "The maximum number of results to be worked with during one execution cycle."
+	}
+]

@@ -1,0 +1,29 @@
+[
+	{
+		"name": "memberId",
+		"required": true,
+		"type": "select",
+		"label": "Team member",
+		"options": "rpc://listMembers"
+	},
+	{
+		"name": "role",
+		"required": true,
+		"type": "select",
+		"label": "Role",
+		"options": [
+			{
+				"label": "Admin",
+				"value": "ADMIN"
+			},
+			{
+				"label": "Member",
+				"value": "MEMBER"
+			},
+			{
+				"label": "Viewer",
+				"value": "VIEWER"
+			}
+		]
+	}
+]

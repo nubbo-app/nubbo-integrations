@@ -1,0 +1,15 @@
+{
+	"url": "/projects",
+	"method": "POST",
+	"body": {
+		"{{...}}": "{{omit(parameters, 'folders', 'wholeBuckets')}}",
+		"folders": "{{if(parameters.wholeBuckets, merge(ifempty(parameters.folders, emptyarray), parameters.wholeBuckets), parameters.folders)}}"
+	},
+	"response": {
+		"output": {
+			"{{...}}": "{{omit(body, 'createdAt', 'lastActivityAt')}}",
+			"createdAt": "{{if(body.createdAt, parseDate(body.createdAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), body.createdAt)}}",
+			"lastActivityAt": "{{if(body.lastActivityAt, parseDate(body.lastActivityAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), body.lastActivityAt)}}"
+		}
+	}
+}

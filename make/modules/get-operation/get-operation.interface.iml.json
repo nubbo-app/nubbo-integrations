@@ -15,6 +15,11 @@
 		"type": "text"
 	},
 	{
+		"name": "cancelled",
+		"label": "Canceled",
+		"type": "boolean"
+	},
+	{
 		"name": "itemCount",
 		"label": "Item count",
 		"type": "number"
@@ -28,6 +33,55 @@
 		"name": "failedCodes",
 		"label": "Failed codes",
 		"type": "any"
+	},
+	{
+		"name": "skipped",
+		"label": "Skipped",
+		"type": "number"
+	},
+	{
+		"name": "sourcesLeft",
+		"label": "Originals left",
+		"type": "boolean"
+	},
+	{
+		"name": "originalsLeft",
+		"label": "Originals left behind",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "count",
+				"label": "Count",
+				"type": "number"
+			},
+			{
+				"name": "path",
+				"label": "Path",
+				"type": "text"
+			},
+			{
+				"name": "destinationPath",
+				"label": "Destination path",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "progress",
+		"label": "Progress",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "done",
+				"label": "Done",
+				"type": "number"
+			},
+			{
+				"name": "total",
+				"label": "Total",
+				"type": "number"
+			}
+		]
 	},
 	{
 		"name": "error",
@@ -45,6 +99,23 @@
 				"type": "text"
 			}
 		]
+	},
+	{
+		"name": "result",
+		"label": "Result",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "fileId",
+				"label": "File ID",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "documentId",
+		"label": "AI document ID",
+		"type": "text"
 	},
 	{
 		"name": "createdAt",

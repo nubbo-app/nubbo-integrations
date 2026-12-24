@@ -1,0 +1,13 @@
+{
+	"url": "/ai/credits",
+	"method": "GET",
+	"response": {
+		"output": {
+			"{{...}}": "{{omit(body, 'monthly')}}",
+			"monthly": {
+				"{{...}}": "{{omit(body.monthly, 'resetsAt')}}",
+				"resetsAt": "{{if(body.monthly.resetsAt, parseDate(body.monthly.resetsAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), body.monthly.resetsAt)}}"
+			}
+		}
+	}
+}

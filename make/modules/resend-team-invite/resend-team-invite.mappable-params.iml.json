@@ -1,0 +1,9 @@
+[
+	{
+		"name": "inviteId",
+		"required": true,
+		"type": "select",
+		"label": "Team invitation",
+		"options": "rpc://listInvites"
+	}
+]

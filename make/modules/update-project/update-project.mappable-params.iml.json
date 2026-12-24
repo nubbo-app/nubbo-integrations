@@ -1,0 +1,27 @@
+[
+	{
+		"name": "projectId",
+		"required": true,
+		"type": "select",
+		"label": "Project",
+		"options": "rpc://listProjects",
+		"help": "The list shows active projects. Map an ID for an archived one."
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Name"
+	},
+	{
+		"name": "color",
+		"type": "text",
+		"label": "Color",
+		"help": "A hex color, for example `#6366f1`."
+	},
+	{
+		"name": "archived",
+		"type": "boolean",
+		"label": "Archived",
+		"help": "Turn it on to archive the project, or off to bring it back."
+	}
+]

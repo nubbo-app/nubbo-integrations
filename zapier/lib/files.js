@@ -9,6 +9,7 @@ const downloadLinkOf = (z, bundle, fileId, expiresIn) =>
     method: 'POST',
     path: `/v1/files/${idPath(fileId)}/download-link`,
     body: expiresIn ? { expiresIn } : {},
+    repeatable: true,
   });
 
 const hydrateDownload = async (z, bundle) => {

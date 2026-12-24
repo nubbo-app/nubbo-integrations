@@ -2,7 +2,7 @@
 	"fileVersion": 1,
 	"generalCodeFiles": {
 		"base": "general/base.iml.json",
-		"common": null,
+		"common": "general/common.json",
 		"readme": "general/readme.md",
 		"groups": "modules/groups.json"
 	},
@@ -69,7 +69,7 @@
 				}
 			},
 			"listFiles": {
-				"label": "List files in a folder",
+				"label": "List a folder",
 				"description": "Lists the files and folders in a folder of a bucket.",
 				"moduleType": "search",
 				"connection": "nubbo",
@@ -132,7 +132,7 @@
 			},
 			"renameFile": {
 				"label": "Rename a file or folder",
-				"description": "Renames a file or a folder. A large folder rename runs in the background and returns an operation.",
+				"description": "Renames a file or a folder. A folder rename or a rename of a very large file that continues in the background returns an operation ID and status instead of the item: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -148,7 +148,7 @@
 			},
 			"moveFiles": {
 				"label": "Move files and folders",
-				"description": "Moves files and folders to a folder, in the same bucket or another one. Large moves run in the background and return an operation.",
+				"description": "Moves files and folders to a folder, in the same bucket or another one. Folder moves, large moves and moves to another bucket continue in the background and return an operation ID and status: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -164,7 +164,7 @@
 			},
 			"getOperation": {
 				"label": "Get an operation",
-				"description": "Gets the progress of a move or a rename that runs in the background.",
+				"description": "Gets the progress and result of an operation that runs in the background, such as a move, a copy, a ZIP or an AI document.",
 				"moduleType": "action",
 				"actionCrud": "read",
 				"connection": "nubbo",
@@ -323,7 +323,7 @@
 				}
 			},
 			"trashFiles": {
-				"label": "Move files to the trash",
+				"label": "Move to the trash",
 				"description": "Moves files and folders to the trash.",
 				"moduleType": "action",
 				"actionCrud": "delete",
@@ -339,8 +339,8 @@
 				}
 			},
 			"restoreFiles": {
-				"label": "Restore files from the trash",
-				"description": "Restores files and folders from the trash.",
+				"label": "Restore from the trash",
+				"description": "Restores files and folders from the trash. A large restore continues in the background and returns an operation ID and status next to what is already done: follow it with Get an operation.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -418,7 +418,7 @@
 			},
 			"mergeLabels": {
 				"label": "Merge labels",
-				"description": "Merges a label into another one: its files get the other label, and it is deleted. Requires an API key with read and write access to the whole space.",
+				"description": "Merges a label into another one: its files get the other label, and it is deleted. This cannot be undone. Requires an API key with read and write access to the whole space.",
 				"moduleType": "action",
 				"actionCrud": "update",
 				"connection": "nubbo",
@@ -434,7 +434,7 @@
 			},
 			"deleteLabel": {
 				"label": "Delete a label",
-				"description": "Deletes a label and takes it off every file. Requires an API key with read and write access to the whole space.",
+				"description": "Deletes a label and takes it off every file. This cannot be undone. Requires an API key with read and write access to the whole space.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -591,7 +591,7 @@
 			},
 			"deleteShareLink": {
 				"label": "Delete a share link",
-				"description": "Deletes a share link.",
+				"description": "Deletes a share link. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -685,7 +685,7 @@
 			},
 			"deleteFileRequest": {
 				"label": "Delete a file request",
-				"description": "Deletes a file request.",
+				"description": "Deletes a file request. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -764,7 +764,7 @@
 			},
 			"deleteGallery": {
 				"label": "Delete a gallery",
-				"description": "Deletes a gallery.",
+				"description": "Deletes a gallery. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -843,7 +843,7 @@
 			},
 			"deleteEmbed": {
 				"label": "Delete an embed",
-				"description": "Deletes an embed.",
+				"description": "Deletes an embed. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -954,7 +954,7 @@
 			},
 			"deleteAutomationRule": {
 				"label": "Delete an automation rule",
-				"description": "Deletes an automation rule.",
+				"description": "Deletes an automation rule. This cannot be undone.",
 				"moduleType": "action",
 				"actionCrud": "delete",
 				"connection": "nubbo",
@@ -1027,6 +1027,515 @@
 					"interface": "modules/make-api-call/make-api-call.interface.iml.json",
 					"samples": "modules/make-api-call/make-api-call.samples.iml.json",
 					"scope": "modules/make-api-call/make-api-call.scope.iml.json"
+				}
+			},
+			"copyFiles": {
+				"label": "Copy files and folders",
+				"description": "Copies files and folders to a folder, in the same bucket or another one. Folder copies, large copies and copies to another bucket continue in the background and return an operation ID and status: follow it with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/copy-files/copy-files.communication.iml.json",
+					"staticParams": "modules/copy-files/copy-files.static-params.iml.json",
+					"mappableParams": "modules/copy-files/copy-files.mappable-params.iml.json",
+					"interface": "modules/copy-files/copy-files.interface.iml.json",
+					"samples": "modules/copy-files/copy-files.samples.iml.json",
+					"scope": "modules/copy-files/copy-files.scope.iml.json"
+				}
+			},
+			"compressFiles": {
+				"label": "Compress into a ZIP",
+				"description": "Puts files and folders into a new ZIP in a folder. It runs in the background and returns an operation ID and status: Get an operation shows the file ID of the ZIP when it is done.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/compress-files/compress-files.communication.iml.json",
+					"staticParams": "modules/compress-files/compress-files.static-params.iml.json",
+					"mappableParams": "modules/compress-files/compress-files.mappable-params.iml.json",
+					"interface": "modules/compress-files/compress-files.interface.iml.json",
+					"samples": "modules/compress-files/compress-files.samples.iml.json",
+					"scope": "modules/compress-files/compress-files.scope.iml.json"
+				}
+			},
+			"addFavorites": {
+				"label": "Add to favorites",
+				"description": "Adds files and folders to the favorites of the person who created the API key.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/add-favorites/add-favorites.communication.iml.json",
+					"staticParams": "modules/add-favorites/add-favorites.static-params.iml.json",
+					"mappableParams": "modules/add-favorites/add-favorites.mappable-params.iml.json",
+					"interface": "modules/add-favorites/add-favorites.interface.iml.json",
+					"samples": "modules/add-favorites/add-favorites.samples.iml.json",
+					"scope": "modules/add-favorites/add-favorites.scope.iml.json"
+				}
+			},
+			"removeFavorites": {
+				"label": "Remove from favorites",
+				"description": "Removes files and folders from the favorites of the person who created the API key.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-favorites/remove-favorites.communication.iml.json",
+					"staticParams": "modules/remove-favorites/remove-favorites.static-params.iml.json",
+					"mappableParams": "modules/remove-favorites/remove-favorites.mappable-params.iml.json",
+					"interface": "modules/remove-favorites/remove-favorites.interface.iml.json",
+					"samples": "modules/remove-favorites/remove-favorites.samples.iml.json",
+					"scope": "modules/remove-favorites/remove-favorites.scope.iml.json"
+				}
+			},
+			"hideFiles": {
+				"label": "Hide",
+				"description": "Hides files and folders in the Nubbo file browser. A share link of a folder still includes them.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/hide-files/hide-files.communication.iml.json",
+					"staticParams": "modules/hide-files/hide-files.static-params.iml.json",
+					"mappableParams": "modules/hide-files/hide-files.mappable-params.iml.json",
+					"interface": "modules/hide-files/hide-files.interface.iml.json",
+					"samples": "modules/hide-files/hide-files.samples.iml.json",
+					"scope": "modules/hide-files/hide-files.scope.iml.json"
+				}
+			},
+			"showFiles": {
+				"label": "Show",
+				"description": "Shows hidden files and folders again in the Nubbo file browser.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/show-files/show-files.communication.iml.json",
+					"staticParams": "modules/show-files/show-files.static-params.iml.json",
+					"mappableParams": "modules/show-files/show-files.mappable-params.iml.json",
+					"interface": "modules/show-files/show-files.interface.iml.json",
+					"samples": "modules/show-files/show-files.samples.iml.json",
+					"scope": "modules/show-files/show-files.scope.iml.json"
+				}
+			},
+			"cancelOperation": {
+				"label": "Cancel an operation",
+				"description": "Stops an operation that runs in the background. What was already done stays done. Only the API key that started it can cancel it.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/cancel-operation/cancel-operation.communication.iml.json",
+					"staticParams": "modules/cancel-operation/cancel-operation.static-params.iml.json",
+					"mappableParams": "modules/cancel-operation/cancel-operation.mappable-params.iml.json",
+					"interface": "modules/cancel-operation/cancel-operation.interface.iml.json",
+					"samples": "modules/cancel-operation/cancel-operation.samples.iml.json",
+					"scope": "modules/cancel-operation/cancel-operation.scope.iml.json"
+				}
+			},
+			"deleteTrashFiles": {
+				"label": "Delete from the trash permanently",
+				"description": "Deletes files and folders of the trash for good, from Nubbo and from the bucket. This cannot be undone. Large deletes continue in the background: their operations come in Queued operations, to follow with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/delete-trash-files/delete-trash-files.communication.iml.json",
+					"staticParams": "modules/delete-trash-files/delete-trash-files.static-params.iml.json",
+					"mappableParams": "modules/delete-trash-files/delete-trash-files.mappable-params.iml.json",
+					"interface": "modules/delete-trash-files/delete-trash-files.interface.iml.json",
+					"samples": "modules/delete-trash-files/delete-trash-files.samples.iml.json",
+					"scope": "modules/delete-trash-files/delete-trash-files.scope.iml.json"
+				}
+			},
+			"emptyTrash": {
+				"label": "Empty the trash",
+				"description": "Deletes everything in the trash of a bucket for good, from Nubbo and from the bucket. This cannot be undone. A large trash continues in the background and returns an operation ID and status: follow it with Get an operation.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/empty-trash/empty-trash.communication.iml.json",
+					"staticParams": "modules/empty-trash/empty-trash.static-params.iml.json",
+					"mappableParams": "modules/empty-trash/empty-trash.mappable-params.iml.json",
+					"interface": "modules/empty-trash/empty-trash.interface.iml.json",
+					"samples": "modules/empty-trash/empty-trash.samples.iml.json",
+					"scope": "modules/empty-trash/empty-trash.scope.iml.json"
+				}
+			},
+			"createProject": {
+				"label": "Create a project",
+				"description": "Creates a project that groups folders and resources from any bucket. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/create-project/create-project.communication.iml.json",
+					"staticParams": "modules/create-project/create-project.static-params.iml.json",
+					"mappableParams": "modules/create-project/create-project.mappable-params.iml.json",
+					"interface": "modules/create-project/create-project.interface.iml.json",
+					"samples": "modules/create-project/create-project.samples.iml.json",
+					"scope": "modules/create-project/create-project.scope.iml.json"
+				}
+			},
+			"updateProject": {
+				"label": "Update a project",
+				"description": "Changes the name or color of a project, archives it or brings it back. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/update-project/update-project.communication.iml.json",
+					"staticParams": "modules/update-project/update-project.static-params.iml.json",
+					"mappableParams": "modules/update-project/update-project.mappable-params.iml.json",
+					"interface": "modules/update-project/update-project.interface.iml.json",
+					"samples": "modules/update-project/update-project.samples.iml.json",
+					"scope": "modules/update-project/update-project.scope.iml.json"
+				}
+			},
+			"deleteProject": {
+				"label": "Delete a project",
+				"description": "Deletes a project. This cannot be undone. Its files, share links and other resources stay. Requires an API key with read and write access to the whole space.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/delete-project/delete-project.communication.iml.json",
+					"staticParams": "modules/delete-project/delete-project.static-params.iml.json",
+					"mappableParams": "modules/delete-project/delete-project.mappable-params.iml.json",
+					"interface": "modules/delete-project/delete-project.interface.iml.json",
+					"samples": "modules/delete-project/delete-project.samples.iml.json",
+					"scope": "modules/delete-project/delete-project.scope.iml.json"
+				}
+			},
+			"getStatistics": {
+				"label": "Get statistics",
+				"description": "Gets the figures of the space, or of one bucket, project, team member, share link, gallery or file request.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-statistics/get-statistics.communication.iml.json",
+					"staticParams": "modules/get-statistics/get-statistics.static-params.iml.json",
+					"mappableParams": "modules/get-statistics/get-statistics.mappable-params.iml.json",
+					"interface": "modules/get-statistics/get-statistics.interface.iml.json",
+					"samples": "modules/get-statistics/get-statistics.samples.iml.json",
+					"scope": "modules/get-statistics/get-statistics.scope.iml.json"
+				}
+			},
+			"listTeamMembers": {
+				"label": "List team members",
+				"description": "Lists the people of the team with their role. Teams only, with an API key for the whole team.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-team-members/list-team-members.communication.iml.json",
+					"staticParams": "modules/list-team-members/list-team-members.static-params.iml.json",
+					"mappableParams": "modules/list-team-members/list-team-members.mappable-params.iml.json",
+					"interface": "modules/list-team-members/list-team-members.interface.iml.json",
+					"samples": "modules/list-team-members/list-team-members.samples.iml.json",
+					"scope": "modules/list-team-members/list-team-members.scope.iml.json"
+				}
+			},
+			"updateTeamMember": {
+				"label": "Change the role of a team member",
+				"description": "Changes the role of a team member, who is told by email. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/update-team-member/update-team-member.communication.iml.json",
+					"staticParams": "modules/update-team-member/update-team-member.static-params.iml.json",
+					"mappableParams": "modules/update-team-member/update-team-member.mappable-params.iml.json",
+					"interface": "modules/update-team-member/update-team-member.interface.iml.json",
+					"samples": "modules/update-team-member/update-team-member.samples.iml.json",
+					"scope": "modules/update-team-member/update-team-member.scope.iml.json"
+				}
+			},
+			"getRemovalImpact": {
+				"label": "Check a team member removal",
+				"description": "Shows what removing a person from the team would leave behind or pause. It changes nothing. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-removal-impact/get-removal-impact.communication.iml.json",
+					"staticParams": "modules/get-removal-impact/get-removal-impact.static-params.iml.json",
+					"mappableParams": "modules/get-removal-impact/get-removal-impact.mappable-params.iml.json",
+					"interface": "modules/get-removal-impact/get-removal-impact.interface.iml.json",
+					"samples": "modules/get-removal-impact/get-removal-impact.samples.iml.json",
+					"scope": "modules/get-removal-impact/get-removal-impact.scope.iml.json"
+				}
+			},
+			"removeTeamMember": {
+				"label": "Remove a team member",
+				"description": "Removes a person from the team and tells them by email. This cannot be undone. What they made stays in the team and their automation rules pause. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-team-member/remove-team-member.communication.iml.json",
+					"staticParams": "modules/remove-team-member/remove-team-member.static-params.iml.json",
+					"mappableParams": "modules/remove-team-member/remove-team-member.mappable-params.iml.json",
+					"interface": "modules/remove-team-member/remove-team-member.interface.iml.json",
+					"samples": "modules/remove-team-member/remove-team-member.samples.iml.json",
+					"scope": "modules/remove-team-member/remove-team-member.scope.iml.json"
+				}
+			},
+			"listTeamInvites": {
+				"label": "List team invitations",
+				"description": "Lists the invitations to the team, newest first. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-team-invites/list-team-invites.communication.iml.json",
+					"staticParams": "modules/list-team-invites/list-team-invites.static-params.iml.json",
+					"mappableParams": "modules/list-team-invites/list-team-invites.mappable-params.iml.json",
+					"interface": "modules/list-team-invites/list-team-invites.interface.iml.json",
+					"samples": "modules/list-team-invites/list-team-invites.samples.iml.json",
+					"scope": "modules/list-team-invites/list-team-invites.scope.iml.json"
+				}
+			},
+			"inviteToTeam": {
+				"label": "Invite people to the team",
+				"description": "Sends an email invitation to join the team. Each one takes a seat. People already in the team or invited are skipped. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/invite-to-team/invite-to-team.communication.iml.json",
+					"staticParams": "modules/invite-to-team/invite-to-team.static-params.iml.json",
+					"mappableParams": "modules/invite-to-team/invite-to-team.mappable-params.iml.json",
+					"interface": "modules/invite-to-team/invite-to-team.interface.iml.json",
+					"samples": "modules/invite-to-team/invite-to-team.samples.iml.json",
+					"scope": "modules/invite-to-team/invite-to-team.scope.iml.json"
+				}
+			},
+			"checkTeamInvites": {
+				"label": "Check emails before inviting",
+				"description": "Shows which emails an invitation to the team would skip and why. It sends nothing. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/check-team-invites/check-team-invites.communication.iml.json",
+					"staticParams": "modules/check-team-invites/check-team-invites.static-params.iml.json",
+					"mappableParams": "modules/check-team-invites/check-team-invites.mappable-params.iml.json",
+					"interface": "modules/check-team-invites/check-team-invites.interface.iml.json",
+					"samples": "modules/check-team-invites/check-team-invites.samples.iml.json",
+					"scope": "modules/check-team-invites/check-team-invites.scope.iml.json"
+				}
+			},
+			"resendTeamInvite": {
+				"label": "Resend a team invitation",
+				"description": "Sends an invitation again with a new link. The previous link stops working. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/resend-team-invite/resend-team-invite.communication.iml.json",
+					"staticParams": "modules/resend-team-invite/resend-team-invite.static-params.iml.json",
+					"mappableParams": "modules/resend-team-invite/resend-team-invite.mappable-params.iml.json",
+					"interface": "modules/resend-team-invite/resend-team-invite.interface.iml.json",
+					"samples": "modules/resend-team-invite/resend-team-invite.samples.iml.json",
+					"scope": "modules/resend-team-invite/resend-team-invite.scope.iml.json"
+				}
+			},
+			"revokeTeamInvite": {
+				"label": "Revoke a team invitation",
+				"description": "Cancels an invitation, so its link stops working and its seat is free again. This cannot be undone. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/revoke-team-invite/revoke-team-invite.communication.iml.json",
+					"staticParams": "modules/revoke-team-invite/revoke-team-invite.static-params.iml.json",
+					"mappableParams": "modules/revoke-team-invite/revoke-team-invite.mappable-params.iml.json",
+					"interface": "modules/revoke-team-invite/revoke-team-invite.interface.iml.json",
+					"samples": "modules/revoke-team-invite/revoke-team-invite.samples.iml.json",
+					"scope": "modules/revoke-team-invite/revoke-team-invite.scope.iml.json"
+				}
+			},
+			"listAccess": {
+				"label": "List who has access",
+				"description": "Lists the people who reach a bucket, a folder or a project and how. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "search",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/list-access/list-access.communication.iml.json",
+					"staticParams": "modules/list-access/list-access.static-params.iml.json",
+					"mappableParams": "modules/list-access/list-access.mappable-params.iml.json",
+					"interface": "modules/list-access/list-access.interface.iml.json",
+					"samples": "modules/list-access/list-access.samples.iml.json",
+					"scope": "modules/list-access/list-access.scope.iml.json"
+				}
+			},
+			"getMemberAccess": {
+				"label": "Get the access of a team member",
+				"description": "Gets the buckets, folders and projects a team member reaches. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-member-access/get-member-access.communication.iml.json",
+					"staticParams": "modules/get-member-access/get-member-access.static-params.iml.json",
+					"mappableParams": "modules/get-member-access/get-member-access.mappable-params.iml.json",
+					"interface": "modules/get-member-access/get-member-access.interface.iml.json",
+					"samples": "modules/get-member-access/get-member-access.samples.iml.json",
+					"scope": "modules/get-member-access/get-member-access.scope.iml.json"
+				}
+			},
+			"setAccess": {
+				"label": "Give or change access",
+				"description": "Gives a team member access to a bucket, a folder or a project, or changes its level. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/set-access/set-access.communication.iml.json",
+					"staticParams": "modules/set-access/set-access.static-params.iml.json",
+					"mappableParams": "modules/set-access/set-access.mappable-params.iml.json",
+					"interface": "modules/set-access/set-access.interface.iml.json",
+					"samples": "modules/set-access/set-access.samples.iml.json",
+					"scope": "modules/set-access/set-access.scope.iml.json"
+				}
+			},
+			"removeAccess": {
+				"label": "Remove access",
+				"description": "Takes away the access a team member was given to a bucket, a folder or a project. Access that comes from elsewhere stays. Teams only, with an API key for the whole team whose creator is an owner or admin.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/remove-access/remove-access.communication.iml.json",
+					"staticParams": "modules/remove-access/remove-access.static-params.iml.json",
+					"mappableParams": "modules/remove-access/remove-access.mappable-params.iml.json",
+					"interface": "modules/remove-access/remove-access.interface.iml.json",
+					"samples": "modules/remove-access/remove-access.samples.iml.json",
+					"scope": "modules/remove-access/remove-access.scope.iml.json"
+				}
+			},
+			"processFileWithAi": {
+				"label": "Process a file with Nubbo AI",
+				"description": "Summarizes, translates, reads, tags or rewrites one file and returns the result. The file does not change. It can take up to two minutes. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/process-file-with-ai/process-file-with-ai.communication.iml.json",
+					"staticParams": "modules/process-file-with-ai/process-file-with-ai.static-params.iml.json",
+					"mappableParams": "modules/process-file-with-ai/process-file-with-ai.mappable-params.iml.json",
+					"interface": "modules/process-file-with-ai/process-file-with-ai.interface.iml.json",
+					"samples": "modules/process-file-with-ai/process-file-with-ai.samples.iml.json",
+					"scope": "modules/process-file-with-ai/process-file-with-ai.scope.iml.json"
+				}
+			},
+			"askFolder": {
+				"label": "Ask about a folder",
+				"description": "Answers a question from the files of a folder and names the files it used. It can take a few minutes. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/ask-folder/ask-folder.communication.iml.json",
+					"staticParams": "modules/ask-folder/ask-folder.static-params.iml.json",
+					"mappableParams": "modules/ask-folder/ask-folder.mappable-params.iml.json",
+					"interface": "modules/ask-folder/ask-folder.interface.iml.json",
+					"samples": "modules/ask-folder/ask-folder.samples.iml.json",
+					"scope": "modules/ask-folder/ask-folder.scope.iml.json"
+				}
+			},
+			"writeAiDocument": {
+				"label": "Write an AI document",
+				"description": "Reads files and folders with Nubbo AI and writes a new Markdown document in a folder. It runs in the background and returns an operation ID and status: Get an operation shows the AI document ID when it is done. Needs Nubbo AI on and allowed for this API key. Uses AI credits.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/write-ai-document/write-ai-document.communication.iml.json",
+					"staticParams": "modules/write-ai-document/write-ai-document.static-params.iml.json",
+					"mappableParams": "modules/write-ai-document/write-ai-document.mappable-params.iml.json",
+					"interface": "modules/write-ai-document/write-ai-document.interface.iml.json",
+					"samples": "modules/write-ai-document/write-ai-document.samples.iml.json",
+					"scope": "modules/write-ai-document/write-ai-document.scope.iml.json"
+				}
+			},
+			"getAiDocument": {
+				"label": "Get an AI document",
+				"description": "Gets an AI document and the ID of its Markdown file, to download it in a later module. Needs Nubbo AI on and allowed for this API key.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-ai-document/get-ai-document.communication.iml.json",
+					"staticParams": "modules/get-ai-document/get-ai-document.static-params.iml.json",
+					"mappableParams": "modules/get-ai-document/get-ai-document.mappable-params.iml.json",
+					"interface": "modules/get-ai-document/get-ai-document.interface.iml.json",
+					"samples": "modules/get-ai-document/get-ai-document.samples.iml.json",
+					"scope": "modules/get-ai-document/get-ai-document.scope.iml.json"
+				}
+			},
+			"getAiCredits": {
+				"label": "Get the AI credits",
+				"description": "Gets the AI credits left in the space. Reading them uses none.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-ai-credits/get-ai-credits.communication.iml.json",
+					"staticParams": "modules/get-ai-credits/get-ai-credits.static-params.iml.json",
+					"mappableParams": "modules/get-ai-credits/get-ai-credits.mappable-params.iml.json",
+					"interface": "modules/get-ai-credits/get-ai-credits.interface.iml.json",
+					"samples": "modules/get-ai-credits/get-ai-credits.samples.iml.json",
+					"scope": "modules/get-ai-credits/get-ai-credits.scope.iml.json"
+				}
+			},
+			"waitForOperation": {
+				"label": "Wait until done",
+				"description": "Waits for an operation that runs in the background, such as a move, a copy, a ZIP or an AI document, and returns its result. It checks every 5 seconds and each check counts as one API request. If the time runs out, it returns the operation with Still running set to Yes. A failed or canceled operation is returned too, not as an error.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/wait-for-operation/wait-for-operation.communication.iml.json",
+					"staticParams": "modules/wait-for-operation/wait-for-operation.static-params.iml.json",
+					"mappableParams": "modules/wait-for-operation/wait-for-operation.mappable-params.iml.json",
+					"interface": "modules/wait-for-operation/wait-for-operation.interface.iml.json",
+					"samples": "modules/wait-for-operation/wait-for-operation.samples.iml.json",
+					"scope": "modules/wait-for-operation/wait-for-operation.scope.iml.json"
 				}
 			}
 		},
@@ -1110,6 +1619,24 @@
 				"codeFiles": {
 					"communication": "rpcs/list-automations/list-automations.communication.iml.json",
 					"params": "rpcs/list-automations/list-automations.params.iml.json"
+				}
+			},
+			"listMembers": {
+				"label": "List team members",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/list-members/list-members.communication.iml.json",
+					"params": "rpcs/list-members/list-members.params.iml.json"
+				}
+			},
+			"listInvites": {
+				"label": "List team invitations",
+				"connection": "nubbo",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/list-invites/list-invites.communication.iml.json",
+					"params": "rpcs/list-invites/list-invites.params.iml.json"
 				}
 			}
 		},

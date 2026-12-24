@@ -1,0 +1,13 @@
+[
+	{
+		"name": "fileIds",
+		"required": true,
+		"type": "array",
+		"label": "File and folder IDs",
+		"spec": {
+			"type": "text",
+			"label": "File or folder ID"
+		},
+		"help": "The IDs of files and folders that are in the trash, for example from List the trash."
+	}
+]

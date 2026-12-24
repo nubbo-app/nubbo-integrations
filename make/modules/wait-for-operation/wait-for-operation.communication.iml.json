@@ -1,0 +1,29 @@
+[
+	{
+		"url": "/operations/{{parameters.operationId}}",
+		"method": "GET",
+		"response": {
+			"temp": {
+				"operation": "{{body}}",
+				"deadline": "{{ifempty(temp.deadline, parseNumber(formatDate(now, 'X')) + ifempty(parameters.maxWait, 30))}}",
+				"waiting": "{{(body.status == 'queued' || body.status == 'running') && parseNumber(formatDate(now, 'X')) < ifempty(temp.deadline, parseNumber(formatDate(now, 'X')) + ifempty(parameters.maxWait, 30))}}"
+			}
+		},
+		"repeat": {
+			"condition": "{{temp.waiting}}",
+			"delay": 5000,
+			"limit": 48
+		}
+	},
+	{
+		"response": {
+			"output": {
+				"{{...}}": "{{omit(temp.operation, 'createdAt', 'startedAt', 'finishedAt')}}",
+				"stillRunning": "{{temp.operation.status == 'queued' || temp.operation.status == 'running'}}",
+				"createdAt": "{{if(temp.operation.createdAt, parseDate(temp.operation.createdAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), temp.operation.createdAt)}}",
+				"startedAt": "{{if(temp.operation.startedAt, parseDate(temp.operation.startedAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), temp.operation.startedAt)}}",
+				"finishedAt": "{{if(temp.operation.finishedAt, parseDate(temp.operation.finishedAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ'), temp.operation.finishedAt)}}"
+			}
+		}
+	}
+]

@@ -1,0 +1,12 @@
+[
+	{
+		"name": "emails",
+		"required": true,
+		"type": "array",
+		"label": "Emails",
+		"spec": {
+			"type": "email",
+			"label": "Email"
+		}
+	}
+]

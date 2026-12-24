@@ -1,0 +1,15 @@
+{
+	"memberId": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0",
+	"role": "MEMBER",
+	"all": false,
+	"buckets": [
+		{
+			"bucketId": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60",
+			"name": "Clients",
+			"level": "EDIT"
+		}
+	],
+	"folders": [],
+	"projects": [],
+	"projectFolders": []
+}

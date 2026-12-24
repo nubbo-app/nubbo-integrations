@@ -1,5 +1,6 @@
 {
 	"baseUrl": "https://api.nubbo.app/v1",
+	"timeout": "{{common.timeout}}",
 	"headers": {
 		"Authorization": "Bearer {{connection.apiKey}}"
 	},

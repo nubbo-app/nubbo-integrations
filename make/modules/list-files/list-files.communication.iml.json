@@ -5,7 +5,9 @@
 		"prefix": "{{ifempty(parameters.prefix, undefined)}}",
 		"sort": "{{ifempty(parameters.sort, undefined)}}",
 		"order": "{{ifempty(parameters.order, undefined)}}",
-		"includeHidden": "{{parameters.includeHidden}}",
+		"includeHidden": "{{if(parameters.hidden, undefined, parameters.includeHidden)}}",
+		"hidden": "{{ifempty(parameters.hidden, undefined)}}",
+		"favoritesOnly": "{{parameters.favoritesOnly}}",
 		"limit": 100
 	},
 	"response": {

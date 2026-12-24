@@ -1,0 +1,10 @@
+{
+	"url": "/trash/delete",
+	"method": "POST",
+	"body": {
+		"fileIds": "{{parameters.fileIds}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

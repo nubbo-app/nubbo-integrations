@@ -1,0 +1,10 @@
+{
+	"url": "/team/invites/check",
+	"method": "POST",
+	"body": {
+		"emails": "{{parameters.emails}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

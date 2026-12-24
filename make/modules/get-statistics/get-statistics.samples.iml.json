@@ -1,0 +1,34 @@
+{
+	"range": {
+		"from": "2026-11-01",
+		"to": "2026-11-30",
+		"days": 30,
+		"granularity": "day",
+		"historyDays": 365,
+		"historySince": "2025-12-01",
+		"clamped": false,
+		"projectId": null,
+		"memberId": null,
+		"bucketSince": null
+	},
+	"findings": [],
+	"kpis": [
+		{
+			"key": "uploads",
+			"group": null,
+			"value": 42,
+			"previous": 30,
+			"spark": [
+				1,
+				3
+			],
+			"previousSpark": [
+				0,
+				2
+			]
+		}
+	],
+	"records": [],
+	"downloadsBySource": [],
+	"bucketSeries": []
+}

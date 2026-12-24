@@ -1,0 +1,135 @@
+[
+	{
+		"name": "id",
+		"label": "ID",
+		"type": "text"
+	},
+	{
+		"name": "kind",
+		"label": "Kind",
+		"type": "text"
+	},
+	{
+		"name": "status",
+		"label": "Status",
+		"type": "text"
+	},
+	{
+		"name": "cancelled",
+		"label": "Canceled",
+		"type": "boolean"
+	},
+	{
+		"name": "itemCount",
+		"label": "Item count",
+		"type": "number"
+	},
+	{
+		"name": "failedCount",
+		"label": "Failed count",
+		"type": "number"
+	},
+	{
+		"name": "failedCodes",
+		"label": "Failed codes",
+		"type": "any"
+	},
+	{
+		"name": "skipped",
+		"label": "Skipped",
+		"type": "number"
+	},
+	{
+		"name": "sourcesLeft",
+		"label": "Originals left",
+		"type": "boolean"
+	},
+	{
+		"name": "originalsLeft",
+		"label": "Originals left behind",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "count",
+				"label": "Count",
+				"type": "number"
+			},
+			{
+				"name": "path",
+				"label": "Path",
+				"type": "text"
+			},
+			{
+				"name": "destinationPath",
+				"label": "Destination path",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "progress",
+		"label": "Progress",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "done",
+				"label": "Done",
+				"type": "number"
+			},
+			{
+				"name": "total",
+				"label": "Total",
+				"type": "number"
+			}
+		]
+	},
+	{
+		"name": "error",
+		"label": "Error",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "code",
+				"label": "Code",
+				"type": "text"
+			},
+			{
+				"name": "message",
+				"label": "Message",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "result",
+		"label": "Result",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "fileId",
+				"label": "File ID",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "documentId",
+		"label": "AI document ID",
+		"type": "text"
+	},
+	{
+		"name": "createdAt",
+		"label": "Created at",
+		"type": "date"
+	},
+	{
+		"name": "startedAt",
+		"label": "Started at",
+		"type": "date"
+	},
+	{
+		"name": "finishedAt",
+		"label": "Finished at",
+		"type": "date"
+	}
+]

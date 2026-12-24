@@ -1,0 +1,9 @@
+{
+	"url": "/team/invites/{{parameters.inviteId}}",
+	"method": "DELETE",
+	"response": {
+		"output": {
+			"id": "{{parameters.inviteId}}"
+		}
+	}
+}

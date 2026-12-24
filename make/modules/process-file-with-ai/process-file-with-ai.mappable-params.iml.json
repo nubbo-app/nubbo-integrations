@@ -1,0 +1,269 @@
+[
+	{
+		"name": "fileId",
+		"required": true,
+		"type": "text",
+		"label": "File ID",
+		"help": "From a search, a list or a trigger."
+	},
+	{
+		"name": "action",
+		"required": true,
+		"type": "select",
+		"label": "What to do",
+		"options": [
+			{
+				"label": "Summarize",
+				"value": "summary"
+			},
+			{
+				"label": "Suggest tags",
+				"value": "tags"
+			},
+			{
+				"label": "Describe an image",
+				"value": "alt_text"
+			},
+			{
+				"label": "Extract data",
+				"value": "extract",
+				"nested": [
+					{
+						"name": "preset",
+						"type": "select",
+						"label": "What to extract",
+						"options": [
+							{
+								"label": "Invoice data",
+								"value": "invoice"
+							},
+							{
+								"label": "Table",
+								"value": "table"
+							},
+							{
+								"label": "Contacts",
+								"value": "contacts"
+							},
+							{
+								"label": "Amounts",
+								"value": "amounts"
+							},
+							{
+								"label": "Identifiers",
+								"value": "identifiers"
+							},
+							{
+								"label": "Dates",
+								"value": "dates"
+							},
+							{
+								"label": "Key data",
+								"value": "key_data"
+							}
+						]
+					},
+					{
+						"name": "instruction",
+						"type": "text",
+						"label": "Instructions",
+						"help": "What to extract, in your words."
+					}
+				]
+			},
+			{
+				"label": "Read the text of a scan or image",
+				"value": "ocr"
+			},
+			{
+				"label": "Translate",
+				"value": "translate",
+				"nested": [
+					{
+						"name": "language",
+						"required": true,
+						"type": "select",
+						"label": "Language",
+						"options": [
+							{
+								"label": "Basque",
+								"value": "Basque"
+							},
+							{
+								"label": "Bulgarian",
+								"value": "Bulgarian"
+							},
+							{
+								"label": "Catalan",
+								"value": "Catalan"
+							},
+							{
+								"label": "Chinese (Simplified)",
+								"value": "Chinese (Simplified)"
+							},
+							{
+								"label": "Chinese (Traditional)",
+								"value": "Chinese (Traditional)"
+							},
+							{
+								"label": "Croatian",
+								"value": "Croatian"
+							},
+							{
+								"label": "Czech",
+								"value": "Czech"
+							},
+							{
+								"label": "Danish",
+								"value": "Danish"
+							},
+							{
+								"label": "Dutch",
+								"value": "Dutch"
+							},
+							{
+								"label": "English",
+								"value": "English"
+							},
+							{
+								"label": "Estonian",
+								"value": "Estonian"
+							},
+							{
+								"label": "Finnish",
+								"value": "Finnish"
+							},
+							{
+								"label": "French",
+								"value": "French"
+							},
+							{
+								"label": "Galician",
+								"value": "Galician"
+							},
+							{
+								"label": "German",
+								"value": "German"
+							},
+							{
+								"label": "Greek",
+								"value": "Greek"
+							},
+							{
+								"label": "Hindi",
+								"value": "Hindi"
+							},
+							{
+								"label": "Hungarian",
+								"value": "Hungarian"
+							},
+							{
+								"label": "Indonesian",
+								"value": "Indonesian"
+							},
+							{
+								"label": "Italian",
+								"value": "Italian"
+							},
+							{
+								"label": "Japanese",
+								"value": "Japanese"
+							},
+							{
+								"label": "Korean",
+								"value": "Korean"
+							},
+							{
+								"label": "Latvian",
+								"value": "Latvian"
+							},
+							{
+								"label": "Lithuanian",
+								"value": "Lithuanian"
+							},
+							{
+								"label": "Norwegian",
+								"value": "Norwegian"
+							},
+							{
+								"label": "Polish",
+								"value": "Polish"
+							},
+							{
+								"label": "Portuguese (Brazil)",
+								"value": "Portuguese (Brazil)"
+							},
+							{
+								"label": "Portuguese (Portugal)",
+								"value": "Portuguese (Portugal)"
+							},
+							{
+								"label": "Romanian",
+								"value": "Romanian"
+							},
+							{
+								"label": "Russian",
+								"value": "Russian"
+							},
+							{
+								"label": "Slovak",
+								"value": "Slovak"
+							},
+							{
+								"label": "Slovenian",
+								"value": "Slovenian"
+							},
+							{
+								"label": "Spanish",
+								"value": "Spanish"
+							},
+							{
+								"label": "Swedish",
+								"value": "Swedish"
+							},
+							{
+								"label": "Thai",
+								"value": "Thai"
+							},
+							{
+								"label": "Turkish",
+								"value": "Turkish"
+							},
+							{
+								"label": "Ukrainian",
+								"value": "Ukrainian"
+							},
+							{
+								"label": "Vietnamese",
+								"value": "Vietnamese"
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": "Rewrite",
+				"value": "rewrite"
+			},
+			{
+				"label": "Expand",
+				"value": "expand"
+			},
+			{
+				"label": "Shorten",
+				"value": "shorten"
+			},
+			{
+				"label": "Proofread",
+				"value": "proofread"
+			}
+		],
+		"help": "Images: suggest tags, describe or read their text. Rewrite, expand, shorten and proofread work on text files."
+	},
+	{
+		"name": "idempotencyKey",
+		"type": "text",
+		"label": "Idempotency key",
+		"help": "A value that is different in every run and for every bundle, such as the ID of the trigger item plus the file ID. If Make repeats this module within 24 hours, Nubbo returns the first answer and does not use AI credits again. Without it, a repeat uses credits again. Do not use the same value in another module of this kind."
+	}
+]

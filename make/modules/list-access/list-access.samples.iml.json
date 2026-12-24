@@ -1,0 +1,12 @@
+{
+	"memberId": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4ab0",
+	"name": "Ana García",
+	"email": "ana@example.com",
+	"role": "MEMBER",
+	"level": "EDIT",
+	"source": "GRANT",
+	"viaBucket": null,
+	"viaFolder": null,
+	"viaProject": null,
+	"alsoBuckets": []
+}

@@ -46,6 +46,18 @@
 				"value": "TRANSFER_RESUMED"
 			},
 			{
+				"label": "Copy completed",
+				"value": "COPY_COMPLETED"
+			},
+			{
+				"label": "Copy failed",
+				"value": "COPY_FAILED"
+			},
+			{
+				"label": "Copy cancelled",
+				"value": "COPY_CANCELLED"
+			},
+			{
 				"label": "File operation failed",
 				"value": "FILE_OPERATION_FAILED"
 			},
@@ -264,6 +276,26 @@
 			{
 				"label": "Invite download",
 				"value": "INVITE_DOWNLOAD"
+			},
+			{
+				"label": "Invite file uploaded",
+				"value": "INVITE_FILE_UPLOADED"
+			},
+			{
+				"label": "Invite folder created",
+				"value": "INVITE_FOLDER_CREATED"
+			},
+			{
+				"label": "Invite renamed",
+				"value": "INVITE_RENAMED"
+			},
+			{
+				"label": "Invite moved",
+				"value": "INVITE_MOVED"
+			},
+			{
+				"label": "Invite trashed",
+				"value": "INVITE_TRASHED"
 			},
 			{
 				"label": "Invite left",
@@ -487,6 +519,19 @@
 		"type": "text",
 		"label": "API key ID",
 		"help": "Only what was done with this API key."
+	},
+	{
+		"name": "prefix",
+		"type": "text",
+		"label": "Folder",
+		"help": "Only activity inside this folder, for example `invoices/`."
+	},
+	{
+		"name": "inboxId",
+		"type": "select",
+		"label": "File request",
+		"options": "rpc://listInboxes",
+		"help": "Only the activity of this file request."
 	},
 	{
 		"name": "limit",

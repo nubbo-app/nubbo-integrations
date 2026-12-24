@@ -1,0 +1,62 @@
+[
+	{
+		"name": "rulesPaused",
+		"label": "Automation rules paused",
+		"type": "number"
+	},
+	{
+		"name": "links",
+		"label": "Share links",
+		"type": "number"
+	},
+	{
+		"name": "galleries",
+		"label": "Galleries",
+		"type": "number"
+	},
+	{
+		"name": "inboxes",
+		"label": "File requests",
+		"type": "number"
+	},
+	{
+		"name": "embeds",
+		"label": "Embeds",
+		"type": "number"
+	},
+	{
+		"name": "filesToRenew",
+		"label": "Files to renew",
+		"type": "number"
+	},
+	{
+		"name": "linksToRenew",
+		"label": "Share links to renew",
+		"type": "number"
+	},
+	{
+		"name": "galleriesToRenew",
+		"label": "Galleries to renew",
+		"type": "number"
+	},
+	{
+		"name": "invitesToRenew",
+		"label": "Invitations to renew",
+		"type": "number"
+	},
+	{
+		"name": "bucketsConnected",
+		"label": "Buckets connected",
+		"type": "number"
+	},
+	{
+		"name": "bucketsEditable",
+		"label": "Buckets editable",
+		"type": "number"
+	},
+	{
+		"name": "recoveryKeySeen",
+		"label": "Recovery key seen",
+		"type": "boolean"
+	}
+]

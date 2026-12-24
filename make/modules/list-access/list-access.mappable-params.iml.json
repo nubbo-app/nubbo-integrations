@@ -1,0 +1,34 @@
+[
+	{
+		"name": "bucketId",
+		"type": "select",
+		"label": "Bucket",
+		"options": "rpc://listBuckets",
+		"help": "Choose a bucket or a project."
+	},
+	{
+		"name": "folder",
+		"type": "text",
+		"label": "Folder",
+		"help": "A folder of the bucket, for example `clients/acme/`. Leave it empty for the whole bucket."
+	},
+	{
+		"name": "projectId",
+		"type": "select",
+		"label": "Project",
+		"options": "rpc://listProjects",
+		"help": "Choose a project or a bucket."
+	},
+	{
+		"name": "search",
+		"type": "text",
+		"label": "Name or email"
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"default": 10,
+		"help": "The maximum number of results to be worked with during one execution cycle."
+	}
+]
