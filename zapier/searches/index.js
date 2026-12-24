@@ -10,7 +10,7 @@ const {
   numberOf,
 } = require('../lib/fields');
 const { withDownload } = require('../lib/files');
-const { AI_CREDITS_SAMPLE, AI_DOCUMENT_SAMPLE } = require('../lib/samples');
+const { AI_DOCUMENT_SAMPLE } = require('../lib/samples');
 const ACTIVITY_TYPES = require('../lib/activity-types');
 const { ACTIVITY_OUTPUT_FIELDS, ACTIVITY_SAMPLE } = require('../lib/triggers');
 const { AI_KEY } = require('../creates/ai');
@@ -584,20 +584,6 @@ const findAiDocument = {
   },
 };
 
-const getAiCredits = {
-  key: 'get_ai_credits',
-  noun: 'AI Credits',
-  display: {
-    label: 'Get AI Credits',
-    description: 'Gets the AI credits left in the space. Reading them uses none.',
-  },
-  operation: {
-    inputFields: [],
-    perform: async (z, bundle) => [await nubboRequest(z, bundle, { path: '/v1/ai/credits' })],
-    sample: AI_CREDITS_SAMPLE,
-  },
-};
-
 module.exports = [
   findBucket,
   findFile,
@@ -618,5 +604,4 @@ module.exports = [
   statistics,
   ...teamSearches,
   findAiDocument,
-  getAiCredits,
 ];
