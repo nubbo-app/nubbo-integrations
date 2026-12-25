@@ -4,14 +4,11 @@
 	"qs": {
 		"types": "FILE_REQUEST_RECEIVED",
 		"limit": 100,
-		"inboxId": "{{undefined}}",
+		"inboxId": "{{ifempty(parameters.inboxId, undefined)}}",
 		"since": "{{undefined}}"
 	},
 	"response": {
-		"iterate": {
-			"container": "{{body.data}}",
-			"condition": "{{if(parameters.inboxId, item.resource.id == parameters.inboxId, true)}}"
-		},
+		"iterate": "{{body.data}}",
 		"output": {
 			"date": "{{parseDate(item.occurredAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
 			"label": "{{formatDate(item.occurredAt, 'YYYY-MM-DD HH:mm')}} · {{ifempty(item.file.path, item.type)}}"
