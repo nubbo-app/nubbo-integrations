@@ -5,15 +5,12 @@
 		"types": "FILE_UPLOADED,FILE_REQUEST_RECEIVED,EMBED_FILE_UPLOADED",
 		"bucketId": "{{ifempty(parameters.bucketId, undefined)}}",
 		"limit": 100,
-		"prefix": "{{undefined}}",
+		"prefix": "{{ifempty(parameters.prefix, undefined)}}",
 		"since": "{{undefined}}",
 		"excludeOwnKey": "{{undefined}}"
 	},
 	"response": {
-		"iterate": {
-			"container": "{{body.data}}",
-			"condition": "{{if(trim(ifempty(parameters.prefix, emptystring)), indexOf(ifempty(item.file.path, emptystring), trim(parameters.prefix)) == 0, true)}}"
-		},
+		"iterate": "{{body.data}}",
 		"output": {
 			"date": "{{parseDate(item.occurredAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
 			"label": "{{formatDate(item.occurredAt, 'YYYY-MM-DD HH:mm')}} · {{ifempty(item.file.path, item.type)}}"

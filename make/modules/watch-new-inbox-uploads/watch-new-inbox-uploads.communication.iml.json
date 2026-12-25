@@ -1,6 +1,6 @@
 {
 	"temp": {
-		"since": "{{if(contains(ifempty(data.lastId, emptystring), '|'), last(split(data.lastId, '|')), undefined)}}"
+		"since": "{{if(contains(toString(ifempty(data.lastId, emptystring)), '|'), last(split(data.lastId, '|')), undefined)}}"
 	},
 	"url": "/triggers/new-inbox-uploads",
 	"method": "GET",
